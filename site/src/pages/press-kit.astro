@@ -14,15 +14,15 @@ const longBio =
 
 const officialLinks = [
   { label: "Website", href: profile.siteUrl },
-  { label: "About", href: "/about" },
-  { label: "Dubai Digital Marketer", href: "/dubai-digital-marketer" },
-  { label: "Freelance Digital Marketer Dubai", href: "/freelance-digital-marketer-dubai" },
-  { label: "Dubai Web Developer", href: "/dubai-web-developer" },
-  { label: "Dubai AI Engineer", href: "/dubai-ai-engineer" },
-  { label: "Generative Engine Optimization Specialist in Dubai", href: "/generative-engine-optimization-specialist-dubai" },
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about/" },
+  { label: "Dubai Digital Marketer", href: "/dubai-digital-marketer/" },
+  { label: "Freelance Digital Marketer Dubai", href: "/freelance-digital-marketer-dubai/" },
+  { label: "Dubai Web Developer", href: "/dubai-web-developer/" },
+  { label: "Dubai AI Engineer", href: "/dubai-ai-engineer/" },
+  { label: "Generative Engine Optimization Specialist in Dubai", href: "/generative-engine-optimization-specialist-dubai/" },
+  { label: "Services", href: "/services/" },
+  { label: "Work", href: "/work/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 const mentionGuidelines = [
@@ -38,7 +38,7 @@ const mentionGuidelines = [
 const assetLinks = [
   { label: "Profile image", href: "/profile.png" },
   { label: "Resume PDF", href: "/resume.pdf" },
-  { label: "Contact page", href: "/contact" },
+  { label: "Contact page", href: "/contact/" },
 ];
 
 const pageJsonLd = [
@@ -77,10 +77,10 @@ const pageJsonLd = [
           </p>
         </div>
         <div class="reveal flex flex-wrap gap-3 mt-8" data-delay="0.20">
-          <a href="/contact" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
+          <a href="/contact/" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
             Contact
           </a>
-          <a href="/work" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
+          <a href="/work/" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
             View proof
           </a>
         </div>
@@ -88,7 +88,7 @@ const pageJsonLd = [
 
       <aside class="reveal glass-panel rounded-3xl p-7" data-delay="0.18">
         <div class="flex items-center gap-4">
-          <img src="/profile.png" alt={profile.name} width="88" height="88" class="rounded-2xl object-cover border border-white/10" loading="lazy" />
+          <img src="/media/v1/portrait-360.webp" alt={profile.name} width="88" height="88" class="rounded-2xl object-cover border border-white/10" loading="lazy" decoding="async" />
           <div>
             <p class="text-sm text-white font-semibold">{profile.name}</p>
             <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mt-2">{profile.location}</p>

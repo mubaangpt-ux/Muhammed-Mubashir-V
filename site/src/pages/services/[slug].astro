@@ -19,31 +19,31 @@ const relatedServices = services.filter((item) => item.slug !== service.slug).sl
 const relatedResources = resources.filter((resource) => resource.relatedServiceSlugs.includes(service.slug)).slice(0, 2);
 const rolePathMap: Record<string, { href: string; label: string }[]> = {
   "dubai-digital-marketing": [
-    { href: "/dubai-digital-marketer", label: "Dubai digital marketer" },
-    { href: "/dubai-ai-engineer", label: "SEO, GEO, and AI-discovery specialist" },
-    { href: "/generative-engine-optimization-specialist-dubai", label: "Generative engine optimization specialist in Dubai" },
+    { href: "/dubai-digital-marketer/", label: "Dubai digital marketer" },
+    { href: "/dubai-ai-engineer/", label: "SEO, GEO, and AI-discovery specialist" },
+    { href: "/generative-engine-optimization-specialist-dubai/", label: "Generative engine optimization specialist in Dubai" },
   ],
   "dubai-technical-seo": [
-    { href: "/dubai-digital-marketer", label: "Dubai digital marketer" },
-    { href: "/dubai-ai-engineer", label: "Dubai AI engineer and GEO specialist" },
-    { href: "/generative-engine-optimization-specialist-dubai", label: "Generative engine optimization specialist in Dubai" },
+    { href: "/dubai-digital-marketer/", label: "Dubai digital marketer" },
+    { href: "/dubai-ai-engineer/", label: "Dubai AI engineer and GEO specialist" },
+    { href: "/generative-engine-optimization-specialist-dubai/", label: "Generative engine optimization specialist in Dubai" },
   ],
   "dubai-web-development-web-apps": [
-    { href: "/dubai-web-developer", label: "Dubai web developer" },
-    { href: "/dubai-digital-marketer", label: "Digital marketer with web systems" },
+    { href: "/dubai-web-developer/", label: "Dubai web developer" },
+    { href: "/dubai-digital-marketer/", label: "Digital marketer with web systems" },
   ],
   "dubai-ai-systems-automation-geo": [
-    { href: "/dubai-ai-engineer", label: "Dubai AI engineer" },
-    { href: "/dubai-digital-marketer", label: "Digital marketer and SEO/GEO operator" },
-    { href: "/generative-engine-optimization-specialist-dubai", label: "Generative engine optimization specialist in Dubai" },
+    { href: "/dubai-ai-engineer/", label: "Dubai AI engineer" },
+    { href: "/dubai-digital-marketer/", label: "Digital marketer and SEO/GEO operator" },
+    { href: "/generative-engine-optimization-specialist-dubai/", label: "Generative engine optimization specialist in Dubai" },
   ],
   "dubai-lead-generation-web-systems": [
-    { href: "/dubai-digital-marketer", label: "Dubai digital marketer" },
-    { href: "/dubai-web-developer", label: "Web developer and lead-system builder" },
+    { href: "/dubai-digital-marketer/", label: "Dubai digital marketer" },
+    { href: "/dubai-web-developer/", label: "Web developer and lead-system builder" },
   ],
 };
 const rolePaths = rolePathMap[service.slug] ?? [
-  { href: "/about", label: "Official profile" },
+  { href: "/about/", label: "Official profile" },
 ];
 const pageJsonLd = [
   serviceJsonLd(service),
@@ -69,7 +69,7 @@ const pageJsonLd = [
       <ol class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
         <li><a href="/" class="hover:text-accent-soft transition-colors">Home</a></li>
         <li>/</li>
-        <li><a href="/services" class="hover:text-accent-soft transition-colors">Services</a></li>
+        <li><a href="/services/" class="hover:text-accent-soft transition-colors">Services</a></li>
         <li>/</li>
         <li class="text-slate-300">{service.shortTitle}</li>
       </ol>
@@ -84,14 +84,14 @@ const pageJsonLd = [
         <p class="mt-5 text-base text-slate-400 leading-loose max-w-3xl">{service.intro}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a
-            href="/contact"
+            href="/contact/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
             style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);"
           >
             Enquire about {service.shortTitle}
           </a>
           <a
-            href="/work"
+            href="/work/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
           >
             View related case studies
@@ -120,7 +120,7 @@ const pageJsonLd = [
           <div>
             <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-2">Related role pages</p>
             <div class="flex flex-col gap-2">
-              <a href="/about" class="text-sm text-accent-soft hover:text-white transition-colors">Dubai freelancer profile</a>
+              <a href="/about/" class="text-sm text-accent-soft hover:text-white transition-colors">Dubai freelancer profile</a>
               {rolePaths.map((item) => (
                 <a href={item.href} class="text-sm text-accent-soft hover:text-white transition-colors">{item.label}</a>
               ))}
@@ -169,7 +169,7 @@ const pageJsonLd = [
       <div class="grid gap-5 md:grid-cols-2">
         {relatedProjects.map((project, index) => (
           <a
-            href={`/work/${project.slug}`}
+            href={`/work/${project.slug}/`}
             class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
             data-delay={String(0.08 + index * 0.05)}
           >
@@ -216,7 +216,7 @@ const pageJsonLd = [
       <div class="grid gap-5 md:grid-cols-2">
         {relatedResources.map((item, index) => (
           <a
-            href={`/resources/${item.slug}`}
+            href={`/resources/${item.slug}/`}
             class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
             data-delay={String(0.06 + index * 0.05)}
           >
@@ -237,7 +237,7 @@ const pageJsonLd = [
   <div class="mx-auto max-w-6xl pt-14 grid gap-5 md:grid-cols-2">
     {relatedServices.map((item, index) => (
       <a
-        href={`/services/${item.slug}`}
+        href={`/services/${item.slug}/`}
         class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
         data-delay={String(0.06 + index * 0.05)}
       >
@@ -262,14 +262,14 @@ const pageJsonLd = [
     </p>
     <div class="flex flex-wrap gap-3 mt-7">
       <a
-        href="/contact"
+        href="/contact/"
         class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
         style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);"
       >
         Open contact page
       </a>
       <a
-        href="/services"
+        href="/services/"
         class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
       >
         Back to all services

@@ -19,13 +19,13 @@ const relatedProjects = projects.filter((project) => resource.relatedProjectSlug
 type RolePath = { href: string; label: string };
 const rolePaths = [
   resource.relatedServiceSlugs.some((slug) => ["dubai-digital-marketing", "dubai-technical-seo", "dubai-lead-generation-web-systems"].includes(slug))
-    ? { href: "/dubai-digital-marketer", label: "Dubai digital marketer" }
+    ? { href: "/dubai-digital-marketer/", label: "Dubai digital marketer" }
     : null,
   resource.relatedServiceSlugs.some((slug) => ["dubai-web-development-web-apps", "dubai-lead-generation-web-systems"].includes(slug))
-    ? { href: "/dubai-web-developer", label: "Dubai web developer" }
+    ? { href: "/dubai-web-developer/", label: "Dubai web developer" }
     : null,
   resource.relatedServiceSlugs.some((slug) => ["dubai-ai-systems-automation-geo", "dubai-technical-seo"].includes(slug))
-    ? { href: "/dubai-ai-engineer", label: "Dubai AI engineer and GEO specialist" }
+    ? { href: "/dubai-ai-engineer/", label: "Dubai AI engineer and GEO specialist" }
     : null,
 ].filter((item): item is RolePath => Boolean(item));
 const pageJsonLd = [
@@ -52,7 +52,7 @@ const pageJsonLd = [
       <ol class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
         <li><a href="/" class="hover:text-accent-soft transition-colors">Home</a></li>
         <li>/</li>
-        <li><a href="/resources" class="hover:text-accent-soft transition-colors">Resources</a></li>
+        <li><a href="/resources/" class="hover:text-accent-soft transition-colors">Resources</a></li>
         <li>/</li>
         <li class="text-slate-300">{resource.title}</li>
       </ol>
@@ -127,7 +127,7 @@ const pageJsonLd = [
         <div class="space-y-4">
           <div>
             <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">Author</p>
-            <a href="/about" class="text-sm text-white hover:text-accent-soft transition-colors">{profile.name}</a>
+            <a href="/about/" class="text-sm text-white hover:text-accent-soft transition-colors">{profile.name}</a>
           </div>
           <div>
             <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">Website</p>
@@ -160,7 +160,7 @@ const pageJsonLd = [
         <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mb-4">Related Services</p>
         <div class="space-y-4">
           {relatedServices.map((service) => (
-            <a href={`/services/${service.slug}`} class="block rounded-2xl border border-white/8 bg-white/[0.02] p-4 transition-colors hover:border-blue-500/30 hover:bg-blue-500/[0.05]">
+            <a href={`/services/${service.slug}/`} class="block rounded-2xl border border-white/8 bg-white/[0.02] p-4 transition-colors hover:border-blue-500/30 hover:bg-blue-500/[0.05]">
               <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mb-2">{service.shortTitle}</p>
               <p class="text-sm text-white">{service.title}</p>
             </a>
@@ -172,7 +172,7 @@ const pageJsonLd = [
         <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mb-4">Related Proof</p>
         <div class="space-y-4">
           {relatedProjects.map((project) => (
-            <a href={`/work/${project.slug}`} class="block rounded-2xl border border-white/8 bg-white/[0.02] p-4 transition-colors hover:border-blue-500/30 hover:bg-blue-500/[0.05]">
+            <a href={`/work/${project.slug}/`} class="block rounded-2xl border border-white/8 bg-white/[0.02] p-4 transition-colors hover:border-blue-500/30 hover:bg-blue-500/[0.05]">
               <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mb-2">{project.category}</p>
               <p class="text-sm text-white">{project.title}</p>
             </a>
@@ -186,10 +186,10 @@ const pageJsonLd = [
           Use this guide as context, then move into the matching service page or contact page if you want the same type of system built.
         </p>
         <div class="mt-5 flex flex-col gap-3">
-          <a href="/contact" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
+          <a href="/contact/" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
             Open contact page
           </a>
-          <a href="/resources" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
+          <a href="/resources/" class="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
             Back to resources
           </a>
         </div>

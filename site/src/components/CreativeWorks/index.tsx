@@ -1,14 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 import CompanyCard from "./CompanyCard";
-import { companies, type Company } from "./data";
+import { companies } from "./data";
 import ExpandPanel from "./ExpandPanel";
-
-function getColumnCount(width: number) {
-  if (width >= 1024) return 3;
-  if (width >= 768) return 2;
-  return 1;
-}
 
 export default function CreativeWorks() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -17,27 +11,31 @@ export default function CreativeWorks() {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const syncColumns = () => setColumns(getColumnCount(window.innerWidth));
+    const tablet = matchMedia("(min-width: 768px)");
+    const desktop = matchMedia("(min-width: 1024px)");
+    const syncColumns = () => setColumns(desktop.matches ? 3 : tablet.matches ? 2 : 1);
     syncColumns();
-    window.addEventListener("resize", syncColumns, { passive: true });
-    return () => window.removeEventListener("resize", syncColumns);
+    tablet.addEventListener("change", syncColumns);
+    desktop.addEventListener("change", syncColumns);
+    return () => {
+      tablet.removeEventListener("change", syncColumns);
+      desktop.removeEventListener("change", syncColumns);
+    };
   }, []);
 
   // Smooth scroll to panel after it appears
   useEffect(() => {
     if (!expandedId || !panelOpen || !panelRef.current) return;
     const t = window.setTimeout(() => {
-      panelRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+      panelRef.current?.scrollIntoView({ behavior, block: "nearest" });
     }, 80);
     return () => window.clearTimeout(t);
   }, [expandedId, panelOpen]);
 
-  const expandedCompany = companies.find((c) => c.id === expandedId) ?? null;
-  const rows: Company[][] = [];
-
-  for (let i = 0; i < companies.length; i += columns) {
-    rows.push(companies.slice(i, i + columns));
-  }
+  const expandedIndex = companies.findIndex((company) => company.id === expandedId);
+  const expandedCompany = companies[expandedIndex];
+  const rowEnd = Math.min(Math.ceil((expandedIndex + 1) / columns) * columns, companies.length) - 1;
 
   function handleToggle(id: string) {
     // Same card: toggle close
@@ -78,41 +76,27 @@ export default function CreativeWorks() {
           </p>
         </div>
 
-        <div className="space-y-3">
-          {rows.map((row, rowIndex) => {
-            const expandedInRow = row.find((c) => c.id === expandedId) ?? null;
-            const rowStart = rowIndex * columns;
-
-            return (
-              <div key={`row-${rowIndex}`}>
-                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-                  {row.map((company, cardIndex) => {
-                    const globalIndex = rowStart + cardIndex;
-                    return (
-                      <CompanyCard
-                        key={company.id}
-                        company={company}
-                        isExpanded={expandedId === company.id && panelOpen}
-                        onToggle={() => handleToggle(company.id)}
-                        delay={globalIndex * 80}
-                      />
-                    );
-                  })}
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {companies.map((company, index) => (
+            <Fragment key={company.id}>
+              <CompanyCard
+                company={company}
+                isExpanded={expandedId === company.id && panelOpen}
+                onToggle={() => handleToggle(company.id)}
+              />
+              {expandedCompany && index === rowEnd && (
+                <div className="col-span-full" ref={panelRef}>
+                  <ExpandPanel
+                    key={expandedCompany.id}
+                    company={expandedCompany}
+                    onClose={() => setPanelOpen(false)}
+                    open={panelOpen}
+                    onExited={handlePanelExited}
+                  />
                 </div>
-
-                {expandedInRow && expandedCompany && expandedCompany.id === expandedInRow.id && (
-                  <div ref={panelRef}>
-                    <ExpandPanel
-                      company={expandedCompany}
-                      onClose={() => setPanelOpen(false)}
-                      open={panelOpen}
-                      onExited={handlePanelExited}
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
+              )}
+            </Fragment>
+          ))}
         </div>
       </div>
     </section>

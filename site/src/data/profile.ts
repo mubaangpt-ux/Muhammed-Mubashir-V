@@ -65,10 +65,10 @@ export const profile: Profile = {
     { label: "Discord", href: "https://discord.com/users/1432313008050405462" },
   ],
   footerSocials: [
-    { label: "Instagram", href: "https://instagram.com/mubaa.n", iconPath: "/social/instagram.jpg", rel: "noreferrer me" },
-    { label: "WhatsApp", href: "https://wa.me/971529144135", iconPath: "/social/whatsapp.webp", rel: "noreferrer" },
+    { label: "Instagram", href: "https://instagram.com/mubaa.n", iconPath: "/media/v1/social-instagram.webp", rel: "noreferrer me" },
+    { label: "WhatsApp", href: "https://wa.me/971529144135", iconPath: "/media/v1/social-whatsapp.webp", rel: "noreferrer" },
     { label: "GitHub", href: "https://github.com/mubaangpt-ux", iconPath: "/social/github.svg", rel: "noreferrer" },
-    { label: "Discord", href: "https://discord.com/users/1432313008050405462", iconPath: "/social/discord.webp", rel: "noreferrer" },
+    { label: "Discord", href: "https://discord.com/users/1432313008050405462", iconPath: "/media/v1/social-discord.webp", rel: "noreferrer" },
   ],
   primaryCtas: [
     { label: "Message on WhatsApp", href: "https://wa.me/971529144135" },

@@ -18,33 +18,7 @@ interface Props {
 
 export default function ExpandPanel({ company, onClose, open, onExited }: Props) {
   const [activeTab, setActiveTab] = useState<Tab>(company.deliverables[0]);
-  const [displayTab, setDisplayTab] = useState<Tab>(company.deliverables[0]);
-  const [contentVisible, setContentVisible] = useState(true);
-  const switchRef = useRef(false);
   const gridRef = useRef<HTMLDivElement>(null);
-
-  // Reset on company change
-  useEffect(() => {
-    const first = company.deliverables[0];
-    setActiveTab(first);
-    setDisplayTab(first);
-    setContentVisible(true);
-  }, [company.id]);
-
-  // Ultra-fast tab swap — opacity only, zero layout
-  useEffect(() => {
-    if (activeTab === displayTab || switchRef.current) return;
-    switchRef.current = true;
-    setContentVisible(false);
-    const t = window.setTimeout(() => {
-      setDisplayTab(activeTab);
-      requestAnimationFrame(() => {
-        setContentVisible(true);
-        switchRef.current = false;
-      });
-    }, 90);
-    return () => window.clearTimeout(t);
-  }, [activeTab, displayTab]);
 
   // Fire onExited after close animation ends (grid-template-rows transition)
   useEffect(() => {
@@ -58,7 +32,7 @@ export default function ExpandPanel({ company, onClose, open, onExited }: Props)
   }, [open, onExited]);
 
   function renderTab() {
-    switch (displayTab) {
+    switch (activeTab) {
       case "posters":      return <PostersTab company={company} />;
       case "reels":        return <ReelsTab company={company} />;
       case "logo":         return <LogoTab company={company} />;
@@ -163,6 +137,7 @@ export default function ExpandPanel({ company, onClose, open, onExited }: Props)
               <button
                 key={tab}
                 type="button"
+                aria-pressed={activeTab === tab}
                 onClick={() => setActiveTab(tab)}
                 className="shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-[12.5px] font-semibold transition-colors duration-150"
                 style={{
@@ -178,14 +153,7 @@ export default function ExpandPanel({ company, onClose, open, onExited }: Props)
 
           <div className="mx-7 h-px bg-white/[0.05] md:mx-10" />
 
-          {/* Tab content — opacity-only fade, zero layout */}
-          <div
-            className="px-7 pt-6 pb-8 md:px-10"
-            style={{
-              opacity: contentVisible ? 1 : 0,
-              transition: "opacity 90ms linear",
-            }}
-          >
+          <div className="px-7 pt-6 pb-8 md:px-10">
             {renderTab()}
           </div>
         </div>

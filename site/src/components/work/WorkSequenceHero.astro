@@ -1,0 +1,146 @@
+---
+import {
+  WORK_HERO_IMAGE_ALT,
+  WORK_HERO_IMAGE_CAPTION,
+  WORK_HERO_NARROW_MEDIA,
+  WORK_HERO_NARROW_POSTER,
+  WORK_HERO_WIDE_POSTER,
+} from "../../lib/work-sequence";
+const video = "/media/v1/work-skyline.mp4";
+---
+
+<section class="skyline" data-work-skyline aria-describedby="work-sequence-caption">
+  <div class="skyline-stage">
+    <picture>
+      <source media={WORK_HERO_NARROW_MEDIA} srcset={WORK_HERO_NARROW_POSTER} />
+      <img
+        class="skyline-media"
+        src={WORK_HERO_WIDE_POSTER}
+        alt={WORK_HERO_IMAGE_ALT}
+        width="960"
+        height="540"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </picture>
+    <video
+      class="skyline-media skyline-video"
+      data-src={video}
+      preload="none"
+      muted
+      playsinline
+      aria-hidden="true"
+    ></video>
+    <div class="skyline-glow" aria-hidden="true"></div>
+    <div class="skyline-hint" aria-hidden="true">
+      <div class="flex justify-between gap-3">
+        <span>Scroll to reveal skyline</span>
+        <span data-skyline-percent>0%</span>
+      </div>
+      <div class="skyline-track"><div data-skyline-progress></div></div>
+    </div>
+    <p id="work-sequence-caption" class="sr-only">{WORK_HERO_IMAGE_CAPTION}</p>
+  </div>
+</section>
+
+<style>
+  .skyline {
+    --header-height: 88px;
+    --stage-height: calc(100svh - var(--header-height));
+    height: calc(min(240svh, 3200px) + var(--header-height));
+    margin-top: calc(-1 * var(--header-height));
+  }
+  .skyline-stage {
+    position: sticky;
+    top: var(--header-height);
+    height: var(--stage-height);
+  }
+  .skyline-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    mask-image: linear-gradient(180deg, black 68%, rgb(0 0 0 / 76%) 84%, transparent);
+  }
+  .skyline-video {
+    opacity: 0;
+  }
+  .skyline[data-playing] .skyline-video {
+    opacity: 1;
+  }
+  .skyline[data-playing] img {
+    visibility: hidden;
+  }
+  .skyline-glow {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 56%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at top, rgb(147 197 253 / 10%), transparent 70%);
+  }
+  .skyline-hint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    width: min(360px, calc(100% - 2rem));
+    padding: .75rem 1rem;
+    transform: translateX(-50%);
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 1.5rem;
+    color: #cbd5e1;
+    background: rgb(7 9 15 / 85%);
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .skyline[data-scrolled] .skyline-hint {
+    opacity: 0;
+  }
+  .skyline-track {
+    height: 3px;
+    margin-top: .5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 10%);
+  }
+  .skyline-track > div {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #93c5fd);
+    transform: scaleX(.04);
+    transform-origin: left;
+  }
+  .skyline[data-static] {
+    height: calc(var(--stage-height) + var(--header-height));
+  }
+  .skyline[data-static] .skyline-hint {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .skyline {
+      --stage-height: calc(min(76svh, 760px) - var(--header-height));
+      height: calc(170svh + var(--header-height));
+    }
+    .skyline-media {
+      object-fit: cover;
+      object-position: center 60%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .skyline {
+      height: calc(var(--stage-height) + var(--header-height));
+    }
+    .skyline-hint {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { setupWorkSkyline } from "../../scripts/work-skyline";
+  setupWorkSkyline();
+</script>

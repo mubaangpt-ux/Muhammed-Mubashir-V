@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from "react";
-import { creativeWorkAssets, type Company } from "./data";
+import type { Company } from "./data";
 
 interface Props {
   company: Company;
   isExpanded: boolean;
   onToggle: () => void;
-  delay: number;
 }
 
 function getCardSummary(company: Company) {
@@ -14,45 +12,10 @@ function getCardSummary(company: Company) {
   return `${company.industry} brand work shaped through ${first.toLowerCase()} and ${second.toLowerCase()}.`;
 }
 
-export default function CompanyCard({ company, isExpanded, onToggle, delay }: Props) {
-  const [visible, setVisible] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
-    );
-    const node = ref.current;
-    if (node) observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
+export default function CompanyCard({ company, isExpanded, onToggle }: Props) {
   return (
-    /**
-     * PERFORMANCE STRATEGY:
-     * - Entrance: only opacity + translateY (GPU-composited, zero layout cost)
-     * - All glass/blur effects are STATIC — they're computed once and never
-     *   re-painted per animation frame. Safe to use heavy blur here.
-     * - Hover: only scale on the <img> (GPU composited via `will-change`)
-     * - No animated `box-shadow`, `border-color`, or `backdrop-filter` values
-     * - will-change on card for the card entrance only removed after visible
-     */
     <div
-      ref={ref}
       style={{
-        opacity: visible ? 1 : 0,
-        // Entrance animation — GPU composited
-        transform: visible ? "translateY(0)" : "translateY(30px)",
-        transitionProperty: "opacity, transform",
-        transitionDuration: "520ms",
-        transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
-        transitionDelay: visible ? `${delay}ms` : "0ms",
-        // Rich glassmorphism — STATIC, never animated. Zero per-frame GPU cost.
         background: `
           radial-gradient(ellipse at 30% 0%, ${company.color}35 0%, transparent 60%),
           linear-gradient(180deg, rgba(18,20,30,0.48) 0%, rgba(8,10,18,0.70) 100%)
@@ -64,13 +27,13 @@ export default function CompanyCard({ company, isExpanded, onToggle, delay }: Pr
       // cw-card class handles hover — pure CSS, zero JS re-render, GPU translateY
       className="cw-card group relative h-[400px] w-full overflow-hidden rounded-[28px]"
     >
-      {/* Image — ONLY this element animates (scale on hover). will-change pre-allocates a compositor layer */}
       <img
-        src={creativeWorkAssets.cover(company)}
+        src={"/media/v1/company-" + company.id + ".webp"}
         alt={company.name}
         loading="lazy"
-        style={{ willChange: "transform" }}
-        className="absolute inset-0 h-full w-full object-cover opacity-55 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.06] group-hover:opacity-75"
+        decoding="async"
+        fetchPriority="low"
+        className="cw-cover absolute inset-0 h-full w-full object-cover opacity-55 transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.06] group-hover:opacity-75"
       />
 
       {/* Static gradient overlays — never animated, zero per-frame cost */}

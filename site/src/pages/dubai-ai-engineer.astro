@@ -78,10 +78,10 @@ const pageJsonLd = [
           </p>
         </div>
         <div class="reveal flex flex-wrap gap-3 mt-8" data-delay="0.20">
-          <a href="/contact" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
+          <a href="/contact/" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
             Start a project
           </a>
-          <a href="/about" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
+          <a href="/about/" class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
             Official profile
           </a>
         </div>
@@ -150,7 +150,7 @@ const pageJsonLd = [
     <div class="grid gap-5 md:grid-cols-3">
       {relatedServices.map((service, index) => (
         <a
-          href={`/services/${service.slug}`}
+          href={`/services/${service.slug}/`}
           class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
           data-delay={String(0.08 + index * 0.05)}
         >
@@ -175,7 +175,7 @@ const pageJsonLd = [
     <div class="grid gap-5 md:grid-cols-2">
       {relatedProjects.map((project, index) => (
         <a
-          href={`/work/${project.slug}`}
+          href={`/work/${project.slug}/`}
           class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
           data-delay={String(0.08 + index * 0.05)}
         >
@@ -200,7 +200,7 @@ const pageJsonLd = [
     <div class="grid gap-5 md:grid-cols-2">
       {relatedResources.map((resource, index) => (
         <a
-          href={`/resources/${resource.slug}`}
+          href={`/resources/${resource.slug}/`}
           class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
           data-delay={String(0.08 + index * 0.05)}
         >
@@ -245,11 +245,11 @@ const pageJsonLd = [
         Move into the main AI systems and GEO service page or open the contact page with the workflow, ranking, or discovery problem you need solved.
       </p>
       <div class="flex flex-wrap gap-3 mt-7">
-        <a href={`/services/${aiService.slug}`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
+        <a href={`/services/${aiService.slug}/`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);">
           Open AI systems and GEO service
         </a>
         {seoService && (
-          <a href={`/services/${seoService.slug}`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
+          <a href={`/services/${seoService.slug}/`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
             See technical SEO and GEO
           </a>
         )}

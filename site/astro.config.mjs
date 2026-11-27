@@ -11,6 +11,7 @@ const site = (process.env.PUBLIC_SITE_URL || "https://mubaan.online").replace(/\
 export default defineConfig({
   site,
   trailingSlash: "always",
+  prefetch: { prefetchAll: false, defaultStrategy: "hover" },
   vite: {
     plugins: [tailwindcss()],
     build: {

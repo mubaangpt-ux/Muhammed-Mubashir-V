@@ -88,14 +88,14 @@ const pageJsonLd = [
         </div>
         <div class="reveal flex flex-wrap gap-3 mt-8" data-delay="0.20">
           <a
-            href="/contact"
+            href="/contact/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
             style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);"
           >
             Start a GEO project
           </a>
           <a
-            href="/services/dubai-technical-seo"
+            href="/services/dubai-technical-seo/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
           >
             Explore technical SEO service
@@ -132,9 +132,9 @@ const pageJsonLd = [
           <div>
             <p class="text-sm text-slate-500">Best next pages</p>
             <div class="mt-2 flex flex-col gap-2">
-              <a href="/services/dubai-technical-seo" class="text-sm text-accent-soft hover:text-white transition-colors">Dubai technical SEO and GEO service</a>
-              <a href="/services/dubai-ai-systems-automation-geo" class="text-sm text-accent-soft hover:text-white transition-colors">Dubai AI systems and GEO service</a>
-              <a href="/work" class="text-sm text-accent-soft hover:text-white transition-colors">Case studies</a>
+              <a href="/services/dubai-technical-seo/" class="text-sm text-accent-soft hover:text-white transition-colors">Dubai technical SEO and GEO service</a>
+              <a href="/services/dubai-ai-systems-automation-geo/" class="text-sm text-accent-soft hover:text-white transition-colors">Dubai AI systems and GEO service</a>
+              <a href="/work/" class="text-sm text-accent-soft hover:text-white transition-colors">Case studies</a>
             </div>
           </div>
         </div>
@@ -181,7 +181,7 @@ const pageJsonLd = [
     <div class="grid gap-5 md:grid-cols-3">
       {relatedServices.map((service, index) => (
         <a
-          href={`/services/${service.slug}`}
+          href={`/services/${service.slug}/`}
           class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
           data-delay={String(0.08 + index * 0.05)}
         >
@@ -206,7 +206,7 @@ const pageJsonLd = [
     <div class="grid gap-5 md:grid-cols-3">
       {relatedProjects.map((project, index) => (
         <a
-          href={`/work/${project.slug}`}
+          href={`/work/${project.slug}/`}
           class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
           data-delay={String(0.08 + index * 0.05)}
         >
@@ -231,7 +231,7 @@ const pageJsonLd = [
     <div class="grid gap-5 md:grid-cols-3">
       {relatedResources.map((resource, index) => (
         <a
-          href={`/resources/${resource.slug}`}
+          href={`/resources/${resource.slug}/`}
           class="reveal glass-panel ring-hover rounded-2xl p-7 group transition-all duration-300 hover:-translate-y-1"
           data-delay={String(0.08 + index * 0.05)}
         >
@@ -277,19 +277,19 @@ const pageJsonLd = [
     </p>
     <div class="flex flex-wrap gap-3 mt-7">
       <a
-        href="/contact"
+        href="/contact/"
         class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
         style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 24px rgba(37,99,235,0.4);"
       >
         Start a project
       </a>
       {technicalSeoService && (
-        <a href={`/services/${technicalSeoService.slug}`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
+        <a href={`/services/${technicalSeoService.slug}/`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
           Technical SEO service
         </a>
       )}
       {geoService && (
-        <a href={`/services/${geoService.slug}`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
+        <a href={`/services/${geoService.slug}/`} class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors">
           AI systems and GEO service
         </a>
       )}

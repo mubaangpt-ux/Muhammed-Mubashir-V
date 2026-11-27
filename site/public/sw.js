@@ -1,108 +1,33 @@
-const STATIC_CACHE = 'site-static-v5';
-const DYNAMIC_CACHE = 'site-dynamic-v5';
+const PAGE_CACHE = "mubaan-pages-v1";
+const OLD_CACHES = ["site-static-v5", "site-dynamic-v5"];
 
-const PRECACHE_ASSETS = [
-  '/',
-  '/work',
-  '/about',
-  '/resume',
-  '/contact',
-  '/profile.png',
-  '/favicon.svg',
-  '/favicon.png',
-  '/favicon.ico',
-  '/apple-touch-icon.png',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/manifest.json',
-];
+self.addEventListener("install", (event) => event.waitUntil(self.skipWaiting()));
 
-self.addEventListener('install', event => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(STATIC_CACHE).then(cache => {
-      return Promise.allSettled(
-        PRECACHE_ASSETS.map(url =>
-          cache.add(url).catch(() => {
-            console.log('[SW] Failed to cache:', url);
-          })
-        )
-      );
-    })
-  );
+self.addEventListener("activate", (event) => {
+  event.waitUntil(Promise.all([
+    self.clients.claim(),
+    ...OLD_CACHES.map((name) => caches.delete(name)),
+  ]));
 });
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    Promise.all([
-      self.clients.claim(),
-      caches.keys().then(keys =>
-        Promise.all(
-          keys
-            .filter(key => key !== STATIC_CACHE && key !== DYNAMIC_CACHE)
-            .map(key => caches.delete(key))
-        )
-      ),
-    ])
-  );
-});
-
-self.addEventListener('fetch', event => {
+self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const lastSegment = url.pathname.split("/").filter(Boolean).at(-1) ?? "";
+  const wantsPage = request.mode === "navigate" || (request.destination === "" && !lastSegment.includes("."));
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.search || !wantsPage) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request).then(cached => {
-            if (cached) return cached;
-            return caches.match('/');
-          })
-        )
-    );
-    return;
-  }
-
-  if (request.destination === 'image') {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request).then(cached => {
-            if (cached) return cached;
-            return Response.error();
-          })
-        )
-    );
-    return;
-  }
-
-  if (request.destination === 'style' || request.destination === 'script' || request.destination === 'font') {
-    event.respondWith(
-      caches.match(request).then(cached => {
-        if (cached) return cached;
-        return fetch(request).then(response => {
-          if (response.ok) {
-            const clone = response.clone();
-            caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, clone));
-          }
-          return response;
-        });
-      })
-    );
-  }
+  const network = fetch(request);
+  event.respondWith(network.catch(async () => {
+    const cache = await caches.open(PAGE_CACHE);
+    return (await cache.match(request))
+      ?? (request.mode === "navigate" ? await cache.match("/") : undefined)
+      ?? Response.error();
+  }));
+  event.waitUntil(network.then((response) => {
+    if (response.ok && response.headers.get("content-type")?.includes("text/html")) {
+      const copy = response.clone();
+      return caches.open(PAGE_CACHE).then((cache) => cache.put(request, copy));
+    }
+  }).catch(() => {}));
 });

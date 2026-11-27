@@ -1,7 +1,7 @@
 ﻿---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CreativeWorks from "../../components/CreativeWorks";
-import WorkSequenceHero from "../../components/work/WorkSequenceHero";
+import WorkSequenceHero from "../../components/work/WorkSequenceHero.astro";
 import { profile } from "../../data/profile";
 import { projects } from "../../data/projects";
 import { absoluteUrl, breadcrumbJsonLd, workCollectionJsonLd, buildPageTitle } from "../../lib/seo";
@@ -10,7 +10,10 @@ import {
   WORK_HERO_IMAGE_CAPTION,
   WORK_HERO_IMAGE_HEIGHT,
   WORK_HERO_IMAGE_WIDTH,
+  WORK_HERO_NARROW_MEDIA,
+  WORK_HERO_NARROW_POSTER,
   WORK_HERO_POSTER_SRC,
+  WORK_HERO_WIDE_POSTER,
 } from "../../lib/work-sequence";
 
 const workSequenceImageJsonLd = {
@@ -61,9 +64,49 @@ const supportingProjects = projects.filter(
   jsonLd={workJsonLd}
 >
 
-<WorkSequenceHero client:load />
+<Fragment slot="head">
+  <link rel="preload" as="image" href={WORK_HERO_NARROW_POSTER} media={WORK_HERO_NARROW_MEDIA} fetchpriority="high" />
+  <link rel="preload" as="image" href={WORK_HERO_WIDE_POSTER} media={`not all and ${WORK_HERO_NARROW_MEDIA}`} fetchpriority="high" />
+</Fragment>
 
-<CreativeWorks client:visible />
+<WorkSequenceHero />
+
+<div data-defer-gallery-media>
+  <CreativeWorks client:visible />
+</div>
+
+<style>
+  @media (scripting: enabled) {
+    [data-defer-gallery-media] :global(.cw-cover) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  let galleryObserver: IntersectionObserver | undefined;
+
+  function observeGalleryMedia() {
+    galleryObserver?.disconnect();
+    const gallery = document.querySelector("[data-defer-gallery-media]");
+    if (!gallery) return;
+    if (!("IntersectionObserver" in window)) {
+      gallery.removeAttribute("data-defer-gallery-media");
+      return;
+    }
+
+    galleryObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      gallery.removeAttribute("data-defer-gallery-media");
+      observer.disconnect();
+    }, { rootMargin: "240px 0px" });
+    galleryObserver.observe(gallery);
+  }
+
+  document.addEventListener("astro:page-load", observeGalleryMedia);
+  document.addEventListener("astro:after-swap", () => galleryObserver?.disconnect());
+  observeGalleryMedia();
+</script>
 
 <section id="work-cases" class="px-4 py-20">
   <div class="mx-auto max-w-6xl">
@@ -79,7 +122,7 @@ const supportingProjects = projects.filter(
       </p>
       <div class="mt-6">
         <a
-          href="/services"
+          href="/services/"
           class="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all duration-300"
           style="border: 1px solid rgba(255,255,255,0.12); color: #93c5fd; background: rgba(37,99,235,0.08);"
         >
@@ -91,7 +134,7 @@ const supportingProjects = projects.filter(
     {leadProject && (
       <div class="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)]">
         <a
-          href={`/work/${leadProject.slug}`}
+          href={`/work/${leadProject.slug}/`}
           class="reveal glass-panel ring-hover rounded-[1.75rem] p-8 group flex flex-col justify-between min-h-[26rem] hover:-translate-y-1 transition-all duration-300"
           data-delay="0.05"
         >
@@ -144,7 +187,7 @@ const supportingProjects = projects.filter(
         <div class="grid gap-5">
           {secondaryFeaturedProjects.map((project, index) => (
             <a
-              href={`/work/${project.slug}`}
+              href={`/work/${project.slug}/`}
               class="reveal glass-panel ring-hover rounded-[1.5rem] p-6 group flex flex-col justify-between min-h-[12.5rem] hover:-translate-y-1 transition-all duration-300"
               data-delay={String(0.10 + index * 0.06)}
             >
@@ -178,7 +221,7 @@ const supportingProjects = projects.filter(
 
         {sequenceCaseStudy && (
           <a
-            href={`/work/${sequenceCaseStudy.slug}`}
+            href={`/work/${sequenceCaseStudy.slug}/`}
             class="reveal glass-panel ring-hover mb-5 grid gap-5 rounded-[1.75rem] p-6 transition-all duration-300 hover:-translate-y-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)]"
             data-delay="0.20"
           >
@@ -236,7 +279,7 @@ const supportingProjects = projects.filter(
         <div class="grid gap-5 md:grid-cols-2">
           {supportingProjects.map((project, index) => (
             <a
-              href={`/work/${project.slug}`}
+              href={`/work/${project.slug}/`}
               class="reveal glass-panel ring-hover rounded-2xl p-6 group flex flex-col hover:-translate-y-1 transition-all duration-300"
               data-delay={String(0.22 + index * 0.06)}
             >

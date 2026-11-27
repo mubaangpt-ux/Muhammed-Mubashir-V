@@ -47,14 +47,14 @@ const caseStudyJsonLd = [
       <ol class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
         <li><a href="/" class="hover:text-accent-soft transition-colors">Home</a></li>
         <li>/</li>
-        <li><a href="/work" class="hover:text-accent-soft transition-colors">Work</a></li>
+        <li><a href="/work/" class="hover:text-accent-soft transition-colors">Work</a></li>
         <li>/</li>
         <li class="text-slate-300">{project.title}</li>
       </ol>
     </nav>
 
     <div class="reveal mb-6" data-delay="0.04">
-      <a href="/work" class="text-xs font-mono text-slate-600 hover:text-accent-soft transition-colors">
+      <a href="/work/" class="text-xs font-mono text-slate-600 hover:text-accent-soft transition-colors">
         ← Back to Work
       </a>
     </div>
@@ -181,7 +181,7 @@ const caseStudyJsonLd = [
         ↗ Discuss a similar project
       </a>
       <a
-        href="/work"
+        href="/work/"
         class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-slate-400 glass-panel ring-hover hover:text-white transition-colors"
       >
         ← All work
@@ -197,7 +197,7 @@ const caseStudyJsonLd = [
         <div class="grid gap-5 md:grid-cols-2">
           {relatedProjects.map((item) => (
             <a
-              href={`/work/${item.slug}`}
+              href={`/work/${item.slug}/`}
               class="glass-panel ring-hover rounded-2xl p-6 group transition-all duration-300 hover:-translate-y-1"
             >
               <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mb-3">{item.category}</p>
@@ -224,7 +224,7 @@ const caseStudyJsonLd = [
         <div class="grid gap-5 md:grid-cols-2">
           {relatedServices.map((service) => (
             <a
-              href={`/services/${service.slug}`}
+              href={`/services/${service.slug}/`}
               class="glass-panel ring-hover rounded-2xl p-6 group transition-all duration-300 hover:-translate-y-1"
             >
               <p class="text-xs font-mono uppercase tracking-widest text-accent-soft/70 mb-3">{service.shortTitle}</p>

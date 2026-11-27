@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import AnimatedCounter from "../components/motion/AnimatedCounter";
 
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
@@ -16,10 +15,12 @@ import {
 
 const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
 const capabilityIconNames = ["growth", "analytics", "web", "content", "ops", "dev"] as const;
+const portraitSizes = "(max-width: 480px) 265px, (max-width: 767px) 340px, (max-width: 1090px) 44vw, 480px";
+const portraitSrcSet = [360, 540, 810, 960].map((width) => `/media/v1/portrait-${width}.webp ${width}w`).join(", ");
 const capabilityMedia = {
-  0: { src: "/capabilities/cap-growth.webm", poster: "/capabilities/cap-growth.jpg", position: "top" },
-  2: { src: "/capabilities/cap-web.webm", poster: "/capabilities/cap-web.jpg", position: "top" },
-  4: { src: "/capabilities/cap-ops.webm", poster: "/capabilities/cap-ops.jpg", position: "bottom" },
+  0: { src: "/media/v1/cap-growth.mp4", poster: "/media/v1/cap-growth.webp", position: "top" },
+  2: { src: "/media/v1/cap-web.mp4", poster: "/media/v1/cap-web.webp", position: "top" },
+  4: { src: "/media/v1/cap-ops.mp4", poster: "/media/v1/cap-ops.webp", position: "bottom" },
 } as const;
 
 const capSvgMap: Record<string, string> = {
@@ -103,6 +104,10 @@ const homeJsonLd = [
   jsonLd={homeJsonLd}
 >
 
+<Fragment slot="head">
+  <link rel="preload" as="image" imagesrcset={portraitSrcSet} imagesizes={portraitSizes} fetchpriority="high" />
+</Fragment>
+
 <!-- HERO -->
 <section
   class="hero-section relative overflow-hidden text-center"
@@ -150,10 +155,12 @@ const homeJsonLd = [
     <!-- PORTRAIT: z-index 1, bottom aligned in stage, behind name -->
     <div class="hero-portrait-layer reveal pointer-events-none" data-delay="0.45" style="position: relative; z-index: 1; width: clamp(340px, 44vw, 480px); height: 100%; flex-shrink: 0;">
       <img
-        src="/profile.png"
+        src="/media/v1/portrait-540.webp"
+        srcset={portraitSrcSet}
+        sizes={portraitSizes}
         alt=""
         aria-hidden="true"
-        class="absolute inset-0 w-full h-full"
+        class="hero-portrait-glow absolute inset-0 w-full h-full"
         draggable="false"
         ondragstart="return false;"
         oncontextmenu="return false;"
@@ -175,10 +182,12 @@ const homeJsonLd = [
         loading="eager"
       />
       <img
-        src="/profile.png"
+        src="/media/v1/portrait-540.webp"
+        srcset={portraitSrcSet}
+        sizes={portraitSizes}
         alt="Muhammed Mubashir V, Dubai-based web development freelancer and digital marketer"
-        width="270"
-        height="420"
+        width="540"
+        height="810"
         draggable="false"
         ondragstart="return false;"
         oncontextmenu="return false;"
@@ -276,10 +285,10 @@ const homeJsonLd = [
             style="background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 2px 16px rgba(37,99,235,0.5);">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="inline-block shrink-0"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> WhatsApp
           </a>
-          <a href="/work" class="rounded-full px-5 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors duration-200">Work</a>
+          <a href="/work/" class="rounded-full px-5 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors duration-200">Work</a>
           <a href="/resume.pdf" download="Muhammed_Mubashir_V_CV.pdf" target="_blank" rel="noreferrer" class="rounded-full px-5 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors duration-200">Resume</a>
           <span class="w-px h-4 mx-1" style="background: rgba(255,255,255,0.12);"></span>
-          <a href="/contact" class="rounded-full px-5 py-2 text-xs font-medium transition-all duration-200" style="background: rgba(255,255,255,0.08); color: #e2e8f0;">
+          <a href="/contact/" class="rounded-full px-5 py-2 text-xs font-medium transition-all duration-200" style="background: rgba(255,255,255,0.08); color: #e2e8f0;">
             Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="inline-block shrink-0"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
           </a>
         </div>
@@ -307,7 +316,7 @@ const homeJsonLd = [
 <!-- ----------------------------------------------
      TICKER STRIP ï¿½ 3 ROW LOOP
 ----------------------------------------------- -->
-<div class="ticker-section relative border-y mt-10" style="border-color: rgba(255,255,255,0.06); overflow: hidden; padding: 8px 0;">
+<div data-offscreen class="ticker-section relative border-y mt-10" style="border-color: rgba(255,255,255,0.06); overflow: hidden; padding: 8px 0;">
 
   <!-- Left gradient fade mask -->
   <div class="absolute left-0 top-0 h-full z-10 pointer-events-none"
@@ -322,11 +331,12 @@ const homeJsonLd = [
   <!-- ROW 1 ï¿½ Marketing skills, medium speed -->
   <div class="ticker-row-wrap" style="padding: 10px 0 6px;">
     <div class="ticker-row row-1">
-      {[...tickerRow1, ...tickerRow1, ...tickerRow1, ...tickerRow1].map((item, i) => (
-        <span class="ticker-item" style={`--glow-delay: ${(i * 1.3) % 9}s;`}>
-          <span class="ticker-dot">&middot;</span>
-          <span class="ticker-text">{item}</span>
-        </span>
+      {[false, true].map((duplicate) => (
+        <div class="ticker-group" aria-hidden={duplicate ? "true" : undefined}>
+          {tickerRow1.map((item) => (
+            <span class="ticker-item"><span class="ticker-dot" aria-hidden="true">&middot;</span>{item}</span>
+          ))}
+        </div>
       ))}
     </div>
   </div>
@@ -334,11 +344,12 @@ const homeJsonLd = [
   <!-- ROW 2 ï¿½ AI tools, slower -->
   <div class="ticker-row-wrap" style="padding: 6px 0;">
     <div class="ticker-row row-2">
-      {[...tickerRow2, ...tickerRow2, ...tickerRow2, ...tickerRow2].map((item, i) => (
-        <span class="ticker-item" style={`--glow-delay: ${(i * 1.7) % 11}s;`}>
-          <span class="ticker-dot">&middot;</span>
-          <span class="ticker-text">{item}</span>
-        </span>
+      {[false, true].map((duplicate) => (
+        <div class="ticker-group" aria-hidden={duplicate ? "true" : undefined}>
+          {tickerRow2.map((item) => (
+            <span class="ticker-item"><span class="ticker-dot" aria-hidden="true">&middot;</span>{item}</span>
+          ))}
+        </div>
       ))}
     </div>
   </div>
@@ -346,11 +357,12 @@ const homeJsonLd = [
   <!-- ROW 3 ï¿½ Web & design tools, faster -->
   <div class="ticker-row-wrap" style="padding: 6px 0 10px;">
     <div class="ticker-row row-3">
-      {[...tickerRow3, ...tickerRow3, ...tickerRow3, ...tickerRow3].map((item, i) => (
-        <span class="ticker-item" style={`--glow-delay: ${(i * 0.9) % 7}s;`}>
-          <span class="ticker-dot">&middot;</span>
-          <span class="ticker-text">{item}</span>
-        </span>
+      {[false, true].map((duplicate) => (
+        <div class="ticker-group" aria-hidden={duplicate ? "true" : undefined}>
+          {tickerRow3.map((item) => (
+            <span class="ticker-item"><span class="ticker-dot" aria-hidden="true">&middot;</span>{item}</span>
+          ))}
+        </div>
       ))}
     </div>
   </div>
@@ -368,36 +380,36 @@ const homeJsonLd = [
         style="divide-color: rgba(255,255,255,0.08);">
 
         <!-- Card 0: drops from above -->
-        <div class="metric-card metric-drop space-y-2" data-metric="0" style="position: relative; overflow: hidden;">
+        <div class="metric-card metric-in metric-drop space-y-2" data-metric="0" style="position: relative; overflow: hidden;">
           <p class="font-display font-bold text-white" style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em;">
-            <AnimatedCounter client:idle value={profile.impactMetrics[0].value} />
+            <span data-counter-root>{profile.impactMetrics[0].value}</span>
           </p>
           <p class="text-sm font-medium text-accent-soft">{profile.impactMetrics[0].label}</p>
           <p class="text-xs text-slate-500 leading-relaxed">{profile.impactMetrics[0].detail}</p>
         </div>
 
         <!-- Card 1: slides from left -->
-        <div class="metric-card metric-slide-left space-y-2 md:pl-8" data-metric="1" style="position: relative; overflow: hidden;">
+        <div class="metric-card metric-in metric-slide-left space-y-2 md:pl-8" data-metric="1" style="position: relative; overflow: hidden;">
           <p class="font-display font-bold text-white" style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em;">
-            <AnimatedCounter client:idle value={profile.impactMetrics[1].value} />
+            <span data-counter-root>{profile.impactMetrics[1].value}</span>
           </p>
           <p class="text-sm font-medium text-accent-soft">{profile.impactMetrics[1].label}</p>
           <p class="text-xs text-slate-500 leading-relaxed">{profile.impactMetrics[1].detail}</p>
         </div>
 
         <!-- Card 2: rises from below -->
-        <div class="metric-card metric-rise space-y-2 md:pl-8" data-metric="2" style="position: relative; overflow: hidden;">
+        <div class="metric-card metric-in metric-rise space-y-2 md:pl-8" data-metric="2" style="position: relative; overflow: hidden;">
           <p class="font-display font-bold text-white" style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em;">
-            <AnimatedCounter client:idle value={profile.impactMetrics[2].value} />
+            <span data-counter-root>{profile.impactMetrics[2].value}</span>
           </p>
           <p class="text-sm font-medium text-accent-soft">{profile.impactMetrics[2].label}</p>
           <p class="text-xs text-slate-500 leading-relaxed">{profile.impactMetrics[2].detail}</p>
         </div>
 
         <!-- Card 3: slides from right -->
-        <div class="metric-card metric-slide-right space-y-2 md:pl-8" data-metric="3" style="position: relative; overflow: hidden;">
+        <div class="metric-card metric-in metric-slide-right space-y-2 md:pl-8" data-metric="3" style="position: relative; overflow: hidden;">
           <p class="font-display font-bold text-white" style="font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em;">
-            <AnimatedCounter client:idle value={profile.impactMetrics[3].value} />
+            <span data-counter-root>{profile.impactMetrics[3].value}</span>
           </p>
           <p class="text-sm font-medium text-accent-soft">{profile.impactMetrics[3].label}</p>
           <p class="text-xs text-slate-500 leading-relaxed">{profile.impactMetrics[3].detail}</p>
@@ -442,10 +454,10 @@ const homeJsonLd = [
                 <div class="cap-media-frame">
                   <video
                     class="cap-media-image cap-media-video"
-                    autoplay
                     muted
                     loop
                     playsinline
+                    disablepictureinpicture
                     preload="none"
                     poster={media.poster}
                     data-src={media.src}
@@ -471,10 +483,10 @@ const homeJsonLd = [
                 <div class="cap-media-frame">
                   <video
                     class="cap-media-image cap-media-video"
-                    autoplay
                     muted
                     loop
                     playsinline
+                    disablepictureinpicture
                     preload="none"
                     poster={media.poster}
                     data-src={media.src}
@@ -517,32 +529,32 @@ const homeJsonLd = [
         <div class="reveal" data-delay="0.17">
           <div class="flex flex-wrap gap-3 mt-8">
             <a
-              href="/services"
+              href="/services/"
               class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-300"
               style="border: 1px solid rgba(255,255,255,0.12); color: #93c5fd; background: rgba(37,99,235,0.08);"
             >
               Explore all services
             </a>
             <a
-              href="/dubai-digital-marketer"
+              href="/dubai-digital-marketer/"
               class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
             >
               Dubai digital marketer page
             </a>
             <a
-              href="/dubai-web-developer"
+              href="/dubai-web-developer/"
               class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
             >
               Dubai web developer page
             </a>
             <a
-              href="/dubai-ai-engineer"
+              href="/dubai-ai-engineer/"
               class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
             >
               Dubai AI engineer page
             </a>
             <a
-              href="/generative-engine-optimization-specialist-dubai"
+              href="/generative-engine-optimization-specialist-dubai/"
               class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-slate-300 glass-panel ring-hover hover:text-white transition-colors"
             >
               GEO specialist page
@@ -554,7 +566,7 @@ const homeJsonLd = [
       <div class="grid gap-5 md:grid-cols-3">
         {services.map((service, index) => (
           <a
-            href={`/services/${service.slug}`}
+            href={`/services/${service.slug}/`}
             class="reveal glass-panel ring-hover rounded-3xl p-6 group flex flex-col min-h-[280px] transition-all duration-300 hover:-translate-y-1"
             data-delay={String(0.08 + index * 0.05)}
           >
@@ -601,7 +613,7 @@ const homeJsonLd = [
         </div>
         <div class="reveal" data-delay="0.17">
           <a
-            href="/resources"
+            href="/resources/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-300 mt-8"
             style="border: 1px solid rgba(255,255,255,0.12); color: #93c5fd; background: rgba(37,99,235,0.08);"
           >
@@ -613,7 +625,7 @@ const homeJsonLd = [
       <div class="grid gap-5 md:grid-cols-3">
         {resources.map((resource, index) => (
           <a
-            href={`/resources/${resource.slug}`}
+            href={`/resources/${resource.slug}/`}
             class="reveal glass-panel ring-hover rounded-3xl p-6 group flex flex-col min-h-[260px] transition-all duration-300 hover:-translate-y-1"
             data-delay={String(0.08 + index * 0.05)}
           >
@@ -656,7 +668,7 @@ const homeJsonLd = [
           </p>
         </div>
         <div class="reveal" data-delay="0.16">
-          <a href="/work"
+          <a href="/work/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-all duration-300 group"
             style="border: 1px solid rgba(255,255,255,0.12); color: #93c5fd; background: rgba(37,99,235,0.08);"
             onmouseover="this.style.background='rgba(37,99,235,0.18)'; this.style.borderColor='rgba(147,197,253,0.35)'"
@@ -685,13 +697,14 @@ const homeJsonLd = [
       <div class="flex flex-col gap-5">
 
         <!-- Card 1 ï¿½ 180 Degree -->
-        <a href="/work/180-degree-meal-planner"
+        <a href="/work/180-degree-meal-planner/"
           class="work-card-right work-card-1 group block rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1"
           style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); backdrop-filter: blur(20px);">
 
           <!-- Image area -->
           <div class="relative overflow-hidden" style="height: 180px; background: rgba(37,99,235,0.08);">
-            <img src="/work-1.jpg" alt="180 Degree meal planner web app interface"
+            <img src="/media/v1/work-1-480.webp" srcset="/media/v1/work-1-480.webp 480w, /media/v1/work-1-800.webp 800w" sizes="(max-width: 767px) 92vw, 360px" alt="180 Degree meal planner web app interface"
+                loading="lazy" decoding="async"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <!-- Category badge -->
             <div class="absolute top-3 left-3">
@@ -729,13 +742,14 @@ const homeJsonLd = [
         </a>
 
         <!-- Card 2 ï¿½ bluemark -->
-        <a href="/work/bluemark-real-estate-leadgen"
+        <a href="/work/bluemark-real-estate-leadgen/"
           class="work-card-right work-card-2 group block rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1"
           style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); backdrop-filter: blur(20px);">
 
           <!-- Image area -->
           <div class="relative overflow-hidden" style="height: 180px;">
-            <img src="/work-2.jpg" alt="Bluemark Real Estate Dubai lead generation campaign visual"
+            <img src="/media/v1/work-2-480.webp" srcset="/media/v1/work-2-480.webp 480w, /media/v1/work-2-800.webp 800w" sizes="(max-width: 767px) 92vw, 360px" alt="Bluemark Real Estate Dubai lead generation campaign visual"
+                loading="lazy" decoding="async"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div class="absolute top-3 left-3">
               <span class="text-xs font-mono uppercase tracking-widest px-2.5 py-1 rounded-full"
@@ -779,13 +793,14 @@ const homeJsonLd = [
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
 
       <!-- Left card ï¿½ offset DOWN -->
-      <a href="/work/raslan-bc-growth"
+      <a href="/work/raslan-bc-growth/"
         class="work-card-bottom work-card-3 group block rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1"
         style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); backdrop-filter: blur(20px); margin-top: 60px;">
 
         <!-- Image -->
         <div class="relative overflow-hidden" style="height: 140px;">
-          <img src="/work-3.jpg" alt="Raslan BC construction growth project visual"
+          <img src="/media/v1/work-3-480.webp" srcset="/media/v1/work-3-480.webp 480w, /media/v1/work-3-800.webp 800w" sizes="(max-width: 767px) 92vw, 360px" alt="Raslan BC construction growth project visual"
+                loading="lazy" decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <div class="absolute top-3 left-3">
             <span class="text-xs font-mono uppercase tracking-widest px-2.5 py-1 rounded-full"
@@ -815,7 +830,8 @@ const homeJsonLd = [
       <div class="work-card-bottom work-card-center rounded-2xl overflow-hidden relative"
         style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(20px); min-height: 380px;">
 
-        <img src="/work-center.jpg" alt="Multi-company digital operations feature visual"
+        <img src="/media/v1/work-center-480.webp" srcset="/media/v1/work-center-480.webp 480w, /media/v1/work-center-800.webp 800w" sizes="(max-width: 767px) 92vw, 360px" alt="Multi-company digital operations feature visual"
+                loading="lazy" decoding="async"
           class="w-full h-full object-cover absolute inset-0" />
 
         <!-- Overlay gradient -->
@@ -830,7 +846,7 @@ const homeJsonLd = [
             Multi-Company Digital Ops
           </h3>
           <p class="text-xs text-slate-400">Jul 2025 &ndash; Jan 2026</p>
-          <a href="/work/multi-company-digital-ops"
+          <a href="/work/multi-company-digital-ops/"
             class="inline-flex items-center gap-1.5 mt-4 text-xs font-mono text-accent-soft/70 hover:text-accent-soft transition-colors">
             View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" class="inline-block shrink-0"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </a>
@@ -843,13 +859,14 @@ const homeJsonLd = [
       </div>
 
       <!-- Right card offset UP -->
-      <a href="/work/digibug-digital-marketing"
+      <a href="/work/digibug-digital-marketing/"
         class="work-card-bottom work-card-4 group block rounded-2xl overflow-hidden transition-all duration-500 hover:-translate-y-1"
         style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); backdrop-filter: blur(20px); margin-bottom: 60px;">
 
         <!-- Image -->
         <div class="relative overflow-hidden" style="height: 140px;">
-          <img src="/work-4.jpg" alt="DigiBug digital marketing and creative video contents project visual"
+          <img src="/media/v1/work-4-480.webp" srcset="/media/v1/work-4-480.webp 480w, /media/v1/work-4-800.webp 800w" sizes="(max-width: 767px) 92vw, 360px" alt="DigiBug digital marketing and creative video contents project visual"
+                loading="lazy" decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <div class="absolute top-3 right-3">
             <span class="text-xs font-mono text-slate-600">04</span>
@@ -1050,7 +1067,7 @@ const homeJsonLd = [
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="inline-block shrink-0"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> Message on WhatsApp
           </a>
           <a
-            href="/contact"
+            href="/contact/"
             class="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium text-slate-300 glass-panel ring-hover transition-all duration-300 hover:text-white"
           >
             Open Contact Page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="inline-block shrink-0"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -1078,24 +1095,33 @@ const homeJsonLd = [
 <script is:inline data-astro-rerun>
 (() => {
   if (window.__ctaGraphCleanup) window.__ctaGraphCleanup();
+  document.addEventListener('astro:after-swap', () => {
+    window.__ctaGraphCleanup?.();
+    window.__capMediaCleanup?.();
+    window.__testiRowsCleanup?.();
+  }, { once: true });
 
   const canvas = document.getElementById('cta-graph-canvas');
   if (!canvas) return;
 
   let rafId = null;
   let observer = null;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const graphMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches;
-  const lowPower = prefersReducedMotion || isCoarsePointer || (navigator.deviceMemory || 8) <= 4;
+  const constrainedGraph = isCoarsePointer || (navigator.deviceMemory || 8) <= 4;
+  const lowPower = () => graphMotion.matches || constrainedGraph;
 
+  let dpr = 1;
+  let ctx;
+  let graphVisible = false;
   function resize() {
-    canvas.width  = canvas.offsetWidth  * window.devicePixelRatio;
-    canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+    if (!graphVisible) return;
+    dpr = Math.min(window.devicePixelRatio, 1.5);
+    canvas.width = Math.round(canvas.offsetWidth * dpr);
+    canvas.height = Math.round(canvas.offsetHeight * dpr);
+    if (lowPower() && rafId === null) rafId = requestAnimationFrame(drawFrame);
   }
-  resize();
   window.addEventListener('resize', resize, { passive: true });
-
-  const ctx = canvas.getContext('2d');
 
   // Bar data â€” heights as fractions 0..1, will animate upward
   const BARS = [
@@ -1128,6 +1154,8 @@ const homeJsonLd = [
 
   let ctaLastFrame = 0;
   function drawFrame(now) {
+    rafId = null;
+    if (!graphVisible) return;
     if (!startTime) { startTime = now; phaseStart = now; }
     const ctaDelta = now - ctaLastFrame;
     if (ctaDelta < 14 && ctaLastFrame !== 0) {
@@ -1140,7 +1168,7 @@ const homeJsonLd = [
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    if (lowPower) {
+    if (lowPower()) {
       BARS.forEach((bar, i) => {
         current[i] = bar.target;
       });
@@ -1188,10 +1216,10 @@ const homeJsonLd = [
 
       ctx.save();
       ctx.shadowColor = 'rgba(96,165,250,0.70)';
-      ctx.shadowBlur  = 8 * window.devicePixelRatio;
+      ctx.shadowBlur  = 8 * dpr;
 
       // Rounded top corners
-      const r = Math.min(barW * 0.3, 5 * window.devicePixelRatio);
+      const r = Math.min(barW * 0.3, 5 * dpr);
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.lineTo(x + barW - r, y);
@@ -1211,7 +1239,7 @@ const homeJsonLd = [
         capGrad.addColorStop(0.5, 'rgba(255,255,255,0.55)');
         capGrad.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.fillStyle = capGrad;
-        ctx.fillRect(x, y, barW, Math.min(3 * window.devicePixelRatio, barH));
+        ctx.fillRect(x, y, barW, Math.min(3 * dpr, barH));
       }
 
       ctx.restore();
@@ -1220,9 +1248,9 @@ const homeJsonLd = [
     // Draw line chart over bars â€” connects bar tops
     ctx.save();
     ctx.shadowColor = 'rgba(200,230,255,0.90)';
-    ctx.shadowBlur  = 10 * window.devicePixelRatio;
+    ctx.shadowBlur  = 10 * dpr;
     ctx.strokeStyle = 'rgba(200,228,255,0.85)';
-    ctx.lineWidth   = 1.4 * window.devicePixelRatio;
+    ctx.lineWidth   = 1.4 * dpr;
     ctx.lineJoin    = 'round';
     ctx.lineCap     = 'round';
 
@@ -1243,18 +1271,18 @@ const homeJsonLd = [
     const dotY   = floorY - current[lastI] * maxBarH;
     if (current[lastI] > 0.01) {
       ctx.save();
-      const dotGrad = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, 7 * window.devicePixelRatio);
+      const dotGrad = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, 7 * dpr);
       dotGrad.addColorStop(0, 'rgba(255,255,255,1)');
       dotGrad.addColorStop(0.3, 'rgba(147,197,253,0.9)');
       dotGrad.addColorStop(1, 'rgba(37,99,235,0)');
       ctx.fillStyle = dotGrad;
       ctx.beginPath();
-      ctx.arc(dotX, dotY, 7 * window.devicePixelRatio, 0, Math.PI * 2);
+      ctx.arc(dotX, dotY, 7 * dpr, 0, Math.PI * 2);
       ctx.fill();
       // Inner solid dot
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.arc(dotX, dotY, 2 * window.devicePixelRatio, 0, Math.PI * 2);
+      ctx.arc(dotX, dotY, 2 * dpr, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -1266,14 +1294,14 @@ const homeJsonLd = [
     floorGrad.addColorStop(0.3, 'rgba(147,197,253,0.25)');
     floorGrad.addColorStop(1, 'rgba(147,197,253,0.05)');
     ctx.strokeStyle = floorGrad;
-    ctx.lineWidth = 1 * window.devicePixelRatio;
+    ctx.lineWidth = 1 * dpr;
     ctx.beginPath();
     ctx.moveTo(0, floorY);
     ctx.lineTo(W, floorY);
     ctx.stroke();
     ctx.restore();
 
-    if (!lowPower) {
+    if (!lowPower()) {
       rafId = requestAnimationFrame(drawFrame);
     }
   }
@@ -1282,23 +1310,35 @@ const homeJsonLd = [
   const ctaSection = canvas.closest('section');
   observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
+      const visible = entry.isIntersecting && entry.intersectionRatio >= 0.3;
+      if (visible === graphVisible) return;
+      graphVisible = visible;
+      if (graphVisible) {
+        ctx ||= canvas.getContext('2d');
+        if (!ctx) return;
+        resize();
         startTime = null;
         phaseStart = null;
         phase = 'rise';
         current.fill(0);
-        rafId = requestAnimationFrame(drawFrame);
-        observer.unobserve(ctaSection);
+        if (rafId === null) rafId = requestAnimationFrame(drawFrame);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
       }
     });
   }, { threshold: 0.3 });
   if (ctaSection) observer.observe(ctaSection);
-  else rafId = requestAnimationFrame(drawFrame);
+  const drawOnMotionChange = () => {
+    if (graphVisible && rafId === null) rafId = requestAnimationFrame(drawFrame);
+  };
+  graphMotion.addEventListener('change', drawOnMotionChange);
 
   window.__ctaGraphCleanup = () => {
     if (observer) observer.disconnect();
     if (rafId) cancelAnimationFrame(rafId);
     window.removeEventListener('resize', resize);
+    graphMotion.removeEventListener('change', drawOnMotionChange);
   };
 
 })();
@@ -1380,208 +1420,59 @@ const homeJsonLd = [
 </script>
 
 <script is:inline data-astro-rerun>
-  (() => {
-    if (window.__capMediaCleanup) window.__capMediaCleanup();
+(() => {
+  if (window.__capMediaCleanup) window.__capMediaCleanup();
 
-    const videos = Array.from(document.querySelectorAll('.cap-media-video'));
-    if (!videos.length) return;
+  const videos = document.querySelectorAll('.cap-media-video');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!videos.length || !('IntersectionObserver' in window) || navigator.connection?.saveData) return;
 
-    const isMobile = window.matchMedia('(max-width: 767px)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ratios = new Map();
-    const targets = videos.map((video) => ({
-      video,
-      target: video.closest('.cap-card') || video,
-    }));
-    const targetToVideo = new Map(targets.map(({ target, video }) => [target, video]));
-
-    videos.forEach((video) => {
-      video.autoplay = true;
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.preload = 'metadata';
-      video.setAttribute('autoplay', '');
-      video.setAttribute('muted', '');
-      video.setAttribute('playsinline', '');
-      video.setAttribute('webkit-playsinline', '');
-      video.setAttribute('disablePictureInPicture', '');
-      video.preload = 'none';
-      ratios.set(video, 0);
-    });
-
-    if (prefersReducedMotion) {
-      videos.forEach((video) => video.pause());
-      return;
+  const visible = new Set();
+  const pending = new Map();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= 0.15) visible.add(entry.target);
+      else visible.delete(entry.target);
     }
+    syncPlayback();
+  }, { threshold: 0.15 });
 
-    function loadVideo(video) {
-      if (video.dataset.loaded === 'true') return;
-      const src = video.dataset.src;
-      if (!src) return;
-      video.preload = 'auto';
-      video.src = src;
-      video.dataset.loaded = 'true';
-      video.load();
-    }
-
-    function unloadVideo(video) {
-      if (video.dataset.loaded !== 'true') return;
-      video.pause();
-      video.removeAttribute('src');
-      video.load();
-      delete video.dataset.loaded;
-    }
-
-    function tryPlay(video) {
-      loadVideo(video);
-      const attempt = () => {
-        const playPromise = video.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
-        }
-      };
-
-      if (video.readyState >= 2) {
-        attempt();
-        return;
-      }
-
-      const onReady = () => {
-        attempt();
-      };
-
-      video.addEventListener('loadeddata', onReady, { once: true });
-      video.addEventListener('canplay', onReady, { once: true });
-    }
-
-    function syncPlayback() {
-      if (isMobile) {
-        let activeVideo = null;
-        let bestRatio = 0;
-
-        videos.forEach((video) => {
-          const ratio = ratios.get(video) || 0;
-          if (ratio > 0.08 && ratio >= bestRatio) {
-            bestRatio = ratio;
-            activeVideo = video;
-          }
-        });
-
-        videos.forEach((video) => {
-          if (video === activeVideo) {
-            tryPlay(video);
-          } else {
-            unloadVideo(video);
-          }
-        });
-        return;
-      }
-
-      videos.forEach((video) => {
-        const ratio = ratios.get(video) || 0;
-        if (ratio > 0.12) {
-          tryPlay(video);
-        } else {
-          video.pause();
-        }
-      });
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        const video = targetToVideo.get(entry.target);
-        if (!video) return;
-        ratios.set(video, entry.isIntersecting ? entry.intersectionRatio : 0);
-      });
-      syncPlayback();
-    }, {
-      threshold: [0, 0.08, 0.18, 0.35, 0.6, 0.85],
-      rootMargin: '120px 0px 120px 0px'
-    });
-
-    targets.forEach(({ target }) => {
-      observer.observe(target);
-    });
-
-    window.__capMediaCleanup = () => {
-      observer.disconnect();
-      videos.forEach((video) => {
+  function syncPlayback() {
+    for (const video of videos) {
+      if (document.hidden || motion.matches || !visible.has(video)) {
+        clearTimeout(pending.get(video));
+        pending.delete(video);
         video.pause();
-        if (isMobile) unloadVideo(video);
-      });
-    };
-  })();
-</script>
-
-<script is:inline data-astro-rerun>
-  (() => {
-    // Metric cards with counter reset
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches;
-    const isMobile = window.matchMedia('(max-width: 767px)').matches;
-    if (prefersReducedMotion || isCoarsePointer || isMobile) {
-      document.querySelectorAll('.metric-drop, .metric-slide-left, .metric-rise, .metric-slide-right').forEach((card) => {
-        card.classList.remove('metric-out');
-        card.classList.add('metric-in');
-      });
-      return;
+        continue;
+      }
+      if (!video.paused || pending.has(video)) continue;
+      pending.set(video, setTimeout(() => {
+        pending.delete(video);
+        if (!video.src) video.src = video.dataset.src;
+        video.play().catch(() => {});
+      }, 180));
     }
+  }
 
-    const scheduleWrite = window.__scheduleWrite || ((fn) => fn());
-    document.querySelectorAll('.metric-drop, .metric-slide-left, .metric-rise, .metric-slide-right').forEach(card => {
-      let seen = false;
-      const inClass = 'metric-in';
-      const outClass = 'metric-out';
-
-      const obs = new IntersectionObserver((entries) => {
-        const toProcess = entries.map(entry => ({
-          visible: entry.isIntersecting,
-        }));
-
-        scheduleWrite(() => {
-          toProcess.forEach(({ visible }) => {
-            if (visible) {
-              seen = true;
-              const idx = parseInt(card.dataset.metric || '0', 10);
-              const delay = isNaN(idx) ? 0 : Math.min(idx * 60, 300);
-              setTimeout(() => {
-                card.classList.remove(outClass);
-                card.classList.add(inClass);
-              }, delay);
-
-              // Reset and restart counter inside this card
-              const counter = card.querySelector('[data-counter-root]');
-              if (counter) {
-                // Dispatch custom event to restart the count
-                counter.dispatchEvent(new CustomEvent('restart-counter', { bubbles: false }));
-              }
-
-              // Fallback: find the span and trigger intersection re-check
-              // by briefly hiding and re-showing via a class toggle
-              const span = card.querySelector('span');
-              if (span) {
-                const resetObs = new IntersectionObserver((e) => {
-                  if (e[0].isIntersecting) {
-                    // Already handled by AnimatedCounter's own observer
-                  }
-                  resetObs.disconnect();
-                }, { threshold: 0.1 });
-                resetObs.observe(span);
-              }
-            } else if (seen) {
-              card.classList.remove(inClass);
-              card.classList.add(outClass);
-
-            }
-          });
-        });
-      }, { threshold: 0.35, rootMargin: '0px 0px -100px 0px' });
-
-      obs.observe(card);
-    });
-  })();
+  videos.forEach((video) => observer.observe(video));
+  document.addEventListener('visibilitychange', syncPlayback);
+  motion.addEventListener('change', syncPlayback);
+  window.__capMediaCleanup = () => {
+    observer.disconnect();
+    document.removeEventListener('visibilitychange', syncPlayback);
+    motion.removeEventListener('change', syncPlayback);
+    pending.forEach((timer) => clearTimeout(timer));
+    pending.clear();
+    videos.forEach((video) => video.pause());
+  };
+})();
 </script>
+
+<script>
+  import { setupHomeMotion } from "../scripts/home-metrics";
+  setupHomeMotion();
+</script>
+
 
 <script is:inline data-astro-rerun>
 (() => {
@@ -1662,9 +1553,10 @@ const homeJsonLd = [
   let rowsActive = false;
   let testiLastFrame = 0;
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches;
-  const lowPowerRows = prefersReducedMotion || isCoarsePointer || (navigator.deviceMemory || 8) <= 4;
+  const rowMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const lowPowerRows = () => rowMotion.matches || isCoarsePointer || (navigator.deviceMemory || 8) <= 4;
+  let rowsNearViewport = false;
 
   function initRows() {
     rows.length = 0;
@@ -1681,6 +1573,10 @@ const homeJsonLd = [
 
   function tick() {
     if (!rowsActive) return;
+    if (lowPowerRows()) {
+      stopRows();
+      return;
+    }
 
     if (document.hidden) {
       animFrame = requestAnimationFrame(tick);
@@ -1725,7 +1621,7 @@ const homeJsonLd = [
   }
 
   function startRows() {
-    if (rowsActive || lowPowerRows) return;
+    if (rowsActive || lowPowerRows()) return;
     rowsActive = true;
     testiLastFrame = 0;
     animFrame = requestAnimationFrame(tick);
@@ -1808,26 +1704,29 @@ const homeJsonLd = [
   }
 
   function initTestimonials() {
-    populateRows();
-    initRows();
     initPhotoUpload();
-
-    const section = document.getElementById('testi-section');
-    if (section && !lowPowerRows) {
-      sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) startRows();
-          else stopRows();
-        });
-      }, { threshold: 0.05, rootMargin: '220px 0px 220px 0px' });
-      sectionObserver.observe(section);
-    } else {
-      rows.forEach((row) => {
-        row.x = 0;
-        row.el.style.transform = 'translateX(0px) translateZ(0)';
-      });
+    const section = document.getElementById("testi-section");
+    let rowsReady = false;
+    function prepareRows() {
+      if (rowsReady) return;
+      rowsReady = true;
+      populateRows();
+      initRows();
+      if (lowPowerRows()) {
+        rows.forEach(({ el }) => { el.style.transform = "none"; });
+      }
     }
 
+    if (section && "IntersectionObserver" in window) {
+      sectionObserver = new IntersectionObserver(([entry]) => {
+        rowsNearViewport = entry.isIntersecting;
+        if (rowsNearViewport) {
+          prepareRows();
+          startRows();
+        } else stopRows();
+      }, { rootMargin: "240px 0px" });
+      sectionObserver.observe(section);
+    } else prepareRows();
     const openBtn   = document.getElementById('testi-open-btn');
     const closeBtn  = document.getElementById('testi-close-btn');
     const cancelBtn = document.getElementById('testi-cancel-btn');
@@ -1860,6 +1759,7 @@ const homeJsonLd = [
           photo: uploadedPhotoData || null,
         };
 
+        prepareRows();
         addNewCard(t);
 
         const success = document.getElementById('testi-success');
@@ -1872,10 +1772,16 @@ const homeJsonLd = [
   }
 
   initTestimonials();
+  const syncRowMotion = () => {
+    if (lowPowerRows()) stopRows();
+    else if (rowsNearViewport) startRows();
+  };
+  rowMotion.addEventListener('change', syncRowMotion);
 
   window.__testiRowsCleanup = () => {
     stopRows();
     if (sectionObserver) sectionObserver.disconnect();
+    rowMotion.removeEventListener('change', syncRowMotion);
   };
 
 })();
@@ -1964,153 +1870,48 @@ const homeJsonLd = [
   /* Row: single flex line, no wrapping ï¿½ CRITICAL */
   .ticker-row {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
     width: max-content;
-    will-change: transform;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+    animation: marqueeLeft var(--ticker-duration) linear infinite;
   }
 
-  /* Each row at a different speed */
-  .row-1 { animation: marqueeLeft 42s linear infinite; }
-  .row-2 { animation: marqueeLeft 64s linear infinite; }
-  .row-3 { animation: marqueeLeft 50s linear infinite; }
+  .row-1 { --ticker-duration: 42s; }
+  .row-2 { --ticker-duration: 64s; }
+  .row-3 { --ticker-duration: 50s; }
 
-  /* Pause row on hover */
-  .ticker-row-wrap:hover .ticker-row {
+  .ticker-group {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-around;
+    min-width: 100vw;
+  }
+
+  .ticker-row-wrap:hover .ticker-row,
+  .ticker-section[data-offscreen] .ticker-row {
     animation-play-state: paused;
   }
 
-  /* Seamless loop keyframe
-     -25% = one copy of the list (4 copies total, so 1/4 = 25%)
-     When it snaps from -25% back to 0 the content is identical ï¿½ invisible jump */
   @keyframes marqueeLeft {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-25%); }
+    to { transform: translateX(-50%); }
   }
 
-
-  /* ------------------------------------------------
-     TICKER ITEM
-  ------------------------------------------------ */
-
   .ticker-item {
-    /* Stays on one line ï¿½ CRITICAL */
     display: inline-flex;
-    flex-shrink: 0;
-    white-space: nowrap;
     align-items: center;
     gap: 8px;
     padding: 0 26px;
-
-    font-family: "DM Mono", ui-monospace, monospace;
-    font-size: 0.62rem;
+    white-space: nowrap;
+    font: 0.62rem "DM Mono", ui-monospace, monospace;
     letter-spacing: 0.20em;
     text-transform: uppercase;
-    color: rgba(92, 107, 128, 0.85);
-
-    /* Glow animation ï¿½ delay set per item via CSS var */
-    animation: itemGlow 9s ease-in-out infinite;
-    animation-delay: var(--glow-delay, 0s);
-    animation-fill-mode: both;
-
-    transition: color 0.25s ease;
+    color: #8392a8;
   }
 
-  /* Hover: override animation, go bright white */
-  .ticker-item:hover {
-    color: rgba(224, 237, 248, 0.95);
-    animation: none;
-    text-shadow: none;
-  }
-
-
-  /* ------------------------------------------------
-     DOT ?
-  ------------------------------------------------ */
-
-  .ticker-dot {
-    font-size: 0.55rem;
-    flex-shrink: 0;
-    color: rgba(147, 197, 253, 0.20);
-
-    animation: dotGlow 9s ease-in-out infinite;
-    animation-delay: var(--glow-delay, 0s);
-    animation-fill-mode: both;
-
-    transition: color 0.25s ease, text-shadow 0.25s ease;
-  }
-
-  /* Hover: dot also goes bright */
-  .ticker-item:hover .ticker-dot {
-    color: rgba(147, 197, 253, 0.95);
-    text-shadow: 0 0 8px rgba(147, 197, 253, 0.75);
-    animation: none;
-  }
-
-
-  /* ------------------------------------------------
-     GLOW KEYFRAMES
-  ------------------------------------------------ */
-
-  /* Item text: dim ? bright blue flash ? dim */
-  @keyframes itemGlow {
-    0%   { color: rgba(92, 107, 128, 0.85); text-shadow: none; }
-    36%  { color: rgba(92, 107, 128, 0.85); text-shadow: none; }
-
-    /* Flash on */
-    43%  {
-      color: rgba(147, 197, 253, 1.0);
-      text-shadow:
-        0 0 10px rgba(147, 197, 253, 0.55),
-        0 0 24px rgba(37, 99, 235, 0.30);
-    }
-    53%  {
-      color: rgba(147, 197, 253, 1.0);
-      text-shadow:
-        0 0 10px rgba(147, 197, 253, 0.55),
-        0 0 24px rgba(37, 99, 235, 0.30);
-    }
-
-    /* Fade off */
-    63%  { color: rgba(92, 107, 128, 0.85); text-shadow: none; }
-    100% { color: rgba(92, 107, 128, 0.85); text-shadow: none; }
-  }
-
-  /* Dot: same timing, more intense glow */
-  @keyframes dotGlow {
-    0%   { color: rgba(147, 197, 253, 0.20); text-shadow: none; }
-    36%  { color: rgba(147, 197, 253, 0.20); text-shadow: none; }
-
-    43%  {
-      color: rgba(147, 197, 253, 1.0);
-      text-shadow:
-        0 0 6px rgba(147, 197, 253, 0.90),
-        0 0 18px rgba(37, 99, 235, 0.65);
-    }
-    53%  {
-      color: rgba(147, 197, 253, 1.0);
-      text-shadow:
-        0 0 6px rgba(147, 197, 253, 0.90),
-        0 0 18px rgba(37, 99, 235, 0.65);
-    }
-
-    63%  { color: rgba(147, 197, 253, 0.20); text-shadow: none; }
-    100% { color: rgba(147, 197, 253, 0.20); text-shadow: none; }
-  }
-
-
-  /* ------------------------------------------------
-     REDUCED MOTION
-  ------------------------------------------------ */
+  .ticker-dot { color: #93c5fd; }
+  .ticker-item:hover { color: #e0edf8; }
 
   @media (prefers-reduced-motion: reduce) {
-    .ticker-row  { animation: none !important; }
-    .ticker-item { animation: none !important; }
-    .ticker-dot  { animation: none !important; }
+    .ticker-row { animation: none; }
   }
 
   /* Contact pill glow (segmented control) */
@@ -2600,7 +2401,6 @@ const homeJsonLd = [
   }
 
   .hero-portrait-layer img {
-    will-change: transform, filter;
     pointer-events: none;
     user-select: none;
     -webkit-user-select: none;
@@ -2728,6 +2528,7 @@ const homeJsonLd = [
     width: 100%;
   }
   .testi-row {
+    min-height: 14rem;
     will-change: transform;
     backface-visibility: hidden;
   }
@@ -2911,9 +2712,26 @@ const homeJsonLd = [
     pointer-events: auto;
   }
 
-  /* ── FONT LOADING OPTIMISATION ── */
-  @font-face {
-    font-display: swap;
+  @media (max-width: 767px) {
+    .hero-portrait-glow { display: none; }
+  }
+
+  .hero-section[data-offscreen] .hero-name,
+  .hero-section[data-offscreen] .orbit-ring,
+  .hero-section[data-offscreen] .orbit-dot,
+  .ticker-section[data-offscreen] .ticker-row,
+  .ticker-section[data-offscreen] .ticker-item,
+  .ticker-section[data-offscreen] .ticker-dot {
+    animation-play-state: paused !important;
+  }
+
+  @media (scripting: none) {
+    .cap-card, .work-left, .work-card-1, .work-card-2, .work-card-3, .work-card-center, .work-card-4 {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      pointer-events: auto !important;
+    }
   }
 
   /* ── CAPABILITY ICON CSS ANIMATIONS (replaces framer-motion) ── */
