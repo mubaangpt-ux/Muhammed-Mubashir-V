@@ -11,7 +11,7 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 50
 
     steps:
       - name: Checkout repo
@@ -53,8 +53,26 @@ jobs:
                   print(f"[probe] port {port}: {exc.__class__.__name__}")
           PY
 
+      # Archive transfer avoids a separate FTP upload for each generated image preview.
+      - name: Deploy dist to Hostinger via SCP
+        id: deploy_sftp
+        continue-on-error: true
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 65002
+          source: "site/dist/*,site/dist/.htaccess"
+          target: ${{ secrets.FTP_SERVER_DIR }}
+          strip_components: 2
+          overwrite: true
+          timeout: 60s
+          command_timeout: 20m
+
       - name: Deploy dist to Hostinger via FTP
         id: deploy_ftp
+        if: steps.deploy_sftp.outcome == 'failure'
         continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
@@ -104,23 +122,6 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           dangerous-clean-slate: false
           log-level: standard
-
-      - name: Deploy dist to Hostinger via SFTP fallback
-        id: deploy_sftp
-        if: steps.deploy_ftp.outcome == 'failure' && steps.deploy_ftps.outcome == 'failure' && steps.deploy_ftps_legacy.outcome == 'failure'
-        continue-on-error: true
-        uses: appleboy/scp-action@v1
-        with:
-          host: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 65002
-          source: "site/dist/*"
-          target: ${{ secrets.FTP_SERVER_DIR }}
-          strip_components: 2
-          overwrite: true
-          timeout: 60s
-          command_timeout: 20m
 
       - name: Fail if every deploy mode failed
         if: steps.deploy_ftp.outcome == 'failure' && steps.deploy_ftps.outcome == 'failure' && steps.deploy_ftps_legacy.outcome == 'failure' && steps.deploy_sftp.outcome == 'failure'
