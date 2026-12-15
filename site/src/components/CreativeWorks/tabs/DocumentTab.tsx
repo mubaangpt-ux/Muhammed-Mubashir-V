@@ -39,7 +39,6 @@ export default function DocumentTab({ company, kind }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const swipeStartXRef = useRef<number | null>(null);
-  const renderTokenRef = useRef(0);
 
   const activeDocument = documents[activeDocIndex] ?? null;
 
@@ -83,7 +82,7 @@ export default function DocumentTab({ company, kind }: Props) {
         setCurrentPage(1);
       } catch {
         if (disposed) return;
-        setError("Document preview is not available yet. Add the PDF file and this section will load automatically.");
+        setError("The preview could not be loaded.");
       } finally {
         if (!disposed) setLoading(false);
       }
@@ -98,27 +97,20 @@ export default function DocumentTab({ company, kind }: Props) {
   }, [activeDocument]);
 
   useEffect(() => {
-    if (!pdfDocument || pageCount <= 1) return;
-    const timer = window.setInterval(() => {
-      setCurrentPage((prev) => (prev % pageCount) + 1);
-    }, 3200);
-    return () => window.clearInterval(timer);
-  }, [pdfDocument, pageCount, activeDocIndex]);
-
-  useEffect(() => {
     if (!pdfDocument || !canvasRef.current || !viewportRef.current) return;
 
-    const token = ++renderTokenRef.current;
     const canvas = canvasRef.current;
     const viewportNode = viewportRef.current;
+    let cancelled = false;
+    let cancelRender: (() => void) | undefined;
 
     (async () => {
       try {
         const page = await pdfDocument.getPage(currentPage);
-        if (renderTokenRef.current !== token) return;
+        if (cancelled) return;
 
         const baseViewport = page.getViewport({ scale: 1 });
-        const containerWidth = Math.max(viewportNode.clientWidth - 24, 320);
+        const containerWidth = Math.max(viewportNode.clientWidth - 24, 1);
         const containerHeight = Math.max(viewportNode.clientHeight - 24, 420);
         const scale = Math.min(containerWidth / baseViewport.width, containerHeight / baseViewport.height);
         const viewport = page.getViewport({ scale });
@@ -131,20 +123,24 @@ export default function DocumentTab({ company, kind }: Props) {
         canvas.style.width = `${viewport.width}px`;
         canvas.style.height = `${viewport.height}px`;
 
-        context.setTransform(dpr, 0, 0, dpr, 0, 0);
-        context.clearRect(0, 0, viewport.width, viewport.height);
-
         const renderTask = page.render({
+          canvas,
           canvasContext: context,
           viewport,
+          transform: dpr === 1 ? undefined : [dpr, 0, 0, dpr, 0, 0],
         });
+        cancelRender = () => renderTask.cancel();
 
         await renderTask.promise;
       } catch {
-        if (renderTokenRef.current !== token) return;
+        if (cancelled) return;
         setError("This PDF could not be rendered in-browser.");
       }
     })();
+    return () => {
+      cancelled = true;
+      cancelRender?.();
+    };
   }, [pdfDocument, currentPage, viewportVersion]);
 
   useEffect(() => {
@@ -235,21 +231,20 @@ export default function DocumentTab({ company, kind }: Props) {
             </div>
           )}
 
-          {!error && <canvas ref={canvasRef} className="max-h-full max-w-full rounded-[18px] shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />}
+          {!error && <canvas ref={canvasRef} role="img" aria-label={`${activeDocument.title}, page ${currentPage}`} className="max-h-full max-w-full rounded-[18px] shadow-[0_18px_40px_rgba(0,0,0,0.35)]" />}
         </div>
 
         <div className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5">
           <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-accent-soft/75">
             {kind === "brandidentity" ? "Brand Identity Deck" : "Profile Deck"}
           </p>
-          <h4 className="mt-4 text-2xl font-semibold text-white">{activeDocument.title}</h4>
-          <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            Auto-plays through the PDF pages like a carousel, and you can also swipe or use the controls manually.
-          </p>
+          <h3 className="mt-4 text-2xl font-semibold text-white">{activeDocument.title}</h3>
 
           <div className="mt-6 flex items-center gap-3">
             <button
               type="button"
+              aria-label="Previous document page"
+              disabled={pageCount < 2}
               onClick={() => movePage(-1)}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white"
             >
@@ -260,6 +255,8 @@ export default function DocumentTab({ company, kind }: Props) {
             </div>
             <button
               type="button"
+              aria-label="Next document page"
+              disabled={pageCount < 2}
               onClick={() => movePage(1)}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white"
             >

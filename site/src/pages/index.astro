@@ -92,10 +92,10 @@ const homeJsonLd = [
 ---
 
 <BaseLayout
-  title="mubaan.online | Muhammed Mubashir V | Web Development Freelancer in Dubai"
-  description="Official website of mubaan.online and Muhammed Mubashir V, Dubai-based web development freelancer, digital marketer, and SEO/GEO specialist building WordPress websites, web apps, technical SEO architecture, lead-generation funnels, Meta and Google Ads systems for UAE businesses."
-  ogTitle="Muhammed Mubashir V — Digital Operations & Growth Manager"
-  ogDescription="Helping you build, optimize, and grow your business through design, performance, and web systems."
+  title={`${profile.name} | ${profile.roleTitle}`}
+  description={`${profile.name} is a ${profile.roleTitle} in ${profile.location}. Explore brand campaigns, AI automation, web apps, and case studies from Dubai and beyond.`}
+  ogTitle={`${profile.name} · ${profile.roleTitle}`}
+  ogDescription="Brand campaigns, web platforms, and AI automation by Muhammed Mubashir V."
   image="/og/home.jpg"
   ogImageType="image/jpeg"
   ogImageWidth={1200}
@@ -185,7 +185,7 @@ const homeJsonLd = [
         src="/media/v1/portrait-540.webp"
         srcset={portraitSrcSet}
         sizes={portraitSizes}
-        alt="Muhammed Mubashir V, Dubai-based web development freelancer and digital marketer"
+        alt={profile.name}
         width="540"
         height="810"
         draggable="false"
@@ -230,7 +230,7 @@ const homeJsonLd = [
     <div class="hero-pill-reveal reveal flex items-center justify-center mb-3" data-delay="0.75">
       <span class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-mono tracking-widest uppercase" style="background: rgba(37,99,235,0.12); border: 1px solid rgba(37,99,235,0.30); color: #93c5fd;">
         <span class="w-1.5 h-1.5 rounded-full inline-block" style="background:#93c5fd; box-shadow: 0 0 6px rgba(147,197,253,0.8); animation: pulse 2s ease-in-out infinite;"></span>
-        {profile.location} &nbsp;&middot;&nbsp; Open to new mandates
+        {profile.location} &nbsp;&middot;&nbsp; Open to digital transformation work
       </span>
     </div>
 
@@ -286,7 +286,7 @@ const homeJsonLd = [
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="inline-block shrink-0"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg> WhatsApp
           </a>
           <a href="/work/" class="rounded-full px-5 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors duration-200">Work</a>
-          <a href="/resume.pdf" download="Muhammed_Mubashir_V_CV.pdf" target="_blank" rel="noreferrer" class="rounded-full px-5 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors duration-200">Resume</a>
+          <a href={profile.resumePath} download={profile.resumeDownloadName} target="_blank" rel="noreferrer" class="rounded-full px-5 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors duration-200">Resume</a>
           <span class="w-px h-4 mx-1" style="background: rgba(255,255,255,0.12);"></span>
           <a href="/contact/" class="rounded-full px-5 py-2 text-xs font-medium transition-all duration-200" style="background: rgba(255,255,255,0.08); color: #e2e8f0;">
             Contact <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" class="inline-block shrink-0"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>

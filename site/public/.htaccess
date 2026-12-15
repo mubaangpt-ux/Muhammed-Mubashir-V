@@ -5,10 +5,11 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.mubaan\.online$ [NC]
 RewriteRule ^ https://mubaan.online%{REQUEST_URI} [R=301,L]
+RewriteRule ^resume\.pdf$ /Muhammed_Mubashir_V.pdf [R=301,L]
 </IfModule>
 
 <IfModule mod_setenvif.c>
-SetEnvIf Request_URI "^/(_astro/|media/v[0-9]+/)" mubaan_versioned_asset
+SetEnvIf Request_URI "^/(_astro/|media/(v[0-9]+|work-v[0-9]+)/)" mubaan_versioned_asset
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -18,6 +19,11 @@ Header always unset Retry-After
 
 # Fingerprinted bundles and versioned media can be reused across visits.
 Header set Cache-Control "public, max-age=31536000, immutable" env=mubaan_versioned_asset
+
+# Check for a new deployment before reusing cached pages.
+<FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+</FilesMatch>
 </IfModule>
 
 <Files "sw.js">

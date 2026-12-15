@@ -2,15 +2,16 @@ import { useMemo, useState } from "react";
 
 import Lightbox from "../Lightbox";
 import { creativeWorkAssets, type Company, type CreativeImageItem } from "../data";
+import { artworkPreview } from "../previews";
 
 type Props = {
   company: Company;
 };
 
 const variantClasses: Record<NonNullable<CreativeImageItem["variant"]>, string> = {
-  portrait: "md:row-span-9",
-  "portrait-tall": "md:row-span-12",
-  landscape: "md:col-span-2 md:row-span-7",
+  portrait: "aspect-[4/5] md:aspect-auto md:row-span-9",
+  "portrait-tall": "aspect-[4/5] md:aspect-auto md:row-span-12",
+  landscape: "aspect-video md:aspect-auto md:col-span-2 md:row-span-7",
 };
 
 export default function WebAppTab({ company }: Props) {
@@ -39,7 +40,7 @@ export default function WebAppTab({ company }: Props) {
         </p>
       </div>
 
-      <div className="grid auto-rows-[28px] grid-cols-1 gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:auto-rows-[28px] md:grid-cols-3">
         {gallery.map((item, index) => {
           const variant = item.variant ?? "portrait";
           return (
@@ -50,9 +51,10 @@ export default function WebAppTab({ company }: Props) {
               className={`group relative overflow-hidden rounded-[22px] border border-white/10 bg-white/[0.04] text-left transition-transform duration-300 hover:-translate-y-0.5 ${variantClasses[variant]}`}
             >
               <img
-                src={item.src}
+                {...artworkPreview(item.src)}
                 alt={item.alt}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/16 via-transparent to-white/[0.03]" />
@@ -64,7 +66,7 @@ export default function WebAppTab({ company }: Props) {
 
       {lightboxIdx !== null && (
         <Lightbox
-          images={gallery.map((item) => item.src)}
+          images={gallery}
           initialIndex={lightboxIdx}
           onClose={() => setLightboxIdx(null)}
         />

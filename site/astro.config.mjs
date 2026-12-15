@@ -4,6 +4,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 import react from "@astrojs/react";
+import { workPreviews } from "./scripts/work-previews.mjs";
 
 const site = (process.env.PUBLIC_SITE_URL || "https://mubaan.online").replace(/\/+$/, "");
 
@@ -48,6 +49,6 @@ export default defineConfig({
       target: "esnext",
     },
   },
-  integrations: [react()],
+  integrations: [react(), workPreviews()],
   compressHTML: true,
 });

@@ -1,14 +1,14 @@
 import type { APIRoute } from "astro";
 import { absoluteUrl, projectSitemapEntries, resourceSitemapEntries, serviceSitemapEntries, staticSitemapEntries } from "../lib/seo";
-import { WORK_HERO_IMAGE_CAPTION, WORK_HERO_POSTER_SRC } from "../lib/work-sequence";
+import { workArtwork } from "../components/work/artwork.mjs";
 
 const lastmod = new Date().toISOString();
 const imageEntriesByPath: Record<string, Array<{ loc: string; title?: string; caption?: string }>> = {
   "/work": [
     {
-      loc: absoluteUrl(WORK_HERO_POSTER_SRC),
-      title: "Dubai skyline motherboard sequence poster",
-      caption: WORK_HERO_IMAGE_CAPTION,
+      loc: absoluteUrl(workArtwork.transport.src),
+      title: "Al Ameen Transport campaign",
+      caption: workArtwork.transport.alt,
     },
   ],
 };

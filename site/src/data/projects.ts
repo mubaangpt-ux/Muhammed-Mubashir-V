@@ -19,14 +19,53 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "al-ameen-content-studio",
+    title: "AI-Powered Content Studio & Business Automation",
+    category: "AI Workflows / Creative Direction",
+    client: "Al Ameen Group of Companies",
+    period: "June – December 2026",
+    featured: true,
+    overview: "Built a centralized content studio and AI-powered internal tools for Al Ameen’s transport and automotive brands in Dubai.",
+    problem: "The group needed to coordinate content production and publishing across six brands with distinct audiences and service lines.",
+    approach: "Combined multi-brand content planning with AI video workflows and agents that support ideation, production, scheduling, and publishing.",
+    deliverables: [
+      "Centralized multi-brand content studio and internal tools",
+      "AI video creation and editing workflows",
+      "AI agents for the content lifecycle",
+      "Campaign posters, carousels, reels, and bilingual-ready templates",
+    ],
+    results: [
+      "One content workflow for six brands across passenger transport, limousine, rental, and automotive services",
+      "Automated support for ideation, production, scheduling, and publishing",
+    ],
+    tools: ["AI Agents", "Generative AI", "Workflow Engineering", "AI Video Production", "Marketing Automation"],
+    image: "/creative-works/alameen/posters/IMG_4003.JPG",
+    liveUrl: "https://alameengroup.ae/",
+  },
+  {
+    slug: "mubaax",
+    title: "MubaaX · Independent Software Engineering",
+    category: "Software / AI Product",
+    client: "MubaaX",
+    period: "2026 – Present",
+    featured: false,
+    overview: "MubaaX is an independent, proprietary software project founded and developed by Muhammed Mubashir V. It is in confidential development.",
+    problem: "The research explores ways to simplify complex digital workflows and reduce dependence on external infrastructure.",
+    approach: "The project combines AI-assisted automation, modular architecture, local-first processing, and cross-platform engineering.",
+    deliverables: ["Software architecture", "Product strategy and UI/UX design", "Automation and independent infrastructure research"],
+    results: ["Active product development since 2026"],
+    tools: ["AI-Assisted Development", "Cross-Platform Engineering", "Local-First Processing", "Performance Optimization"],
+    liveUrl: "https://mubaax.com/",
+  },
+  {
     slug: "dubai-skyline-sequence-hero",
-    title: "Dubai Skyline Sequence Hero",
+    title: "Dubai Skyline Sequence Hero (Archive)",
     category: "Creative Development / Scroll Sequence",
     client: "mubaan.online",
     period: "2026",
     featured: false,
     overview:
-      "Designed and engineered a 239-frame cinematic work-page sequence where a Dubai skyline grows out of motherboard circuitry through scroll-driven canvas rendering.",
+      "A previous edition of the Work page used scroll-driven canvas rendering to animate a Dubai skyline growing out of motherboard circuitry. This case study documents the original build.",
     problem:
       "The work page needed a premium opening moment that felt aligned with the home-page cinematic language while still loading quickly, staying smooth on mobile, and supporting SEO, social previews, and accessible crawlable content.",
     approach:
@@ -129,7 +168,7 @@ export const projects: Project[] = [
     title: "Multi-Company Digital Ops",
     category: "Digital Operations",
     client: "Emirati Owned Companies",
-    period: "Jul 2025 - Jan 2026",
+    period: "2025 – 2026",
     featured: true,
     overview:
       "Operated a multi-brand digital stack covering websites, social channels, ads, tracking, reporting, and governance standards.",

@@ -8,7 +8,11 @@
 - Website: https://mubaan.online
 - Instagram: https://instagram.com/mubaa.n
 - Instagram Handle: @mubaa.n
-- Location: Dubai, UAE
+- Role: Digital Marketing Manager & AI Expert
+- Location: Kerala, India
+- Email: mubaan74@gmail.com
+- Phone and WhatsApp: +91 75919 97674
+- CV PDF: /Muhammed_Mubashir_V.pdf
 
 ## Primary Pages
 
@@ -40,7 +44,8 @@
 - bluemark Real Estate - Luxury Lead Gen System: /work/bluemark-real-estate-leadgen
 - Multi-Company Digital Ops: /work/multi-company-digital-ops
 - Raslan BC - Construction/Fit-out Growth: /work/raslan-bc-growth
-- Raslan Media - Content System + Performance: /work/raslan-media-content-performance
+- Al Ameen Group — AI-Powered Content Studio: /work/al-ameen-content-studio
+- MubaaX — Independent Software Engineering: /work/mubaax
 
 ## Guides
 
@@ -54,8 +59,7 @@
 
 ## Summary
 
-Muhammed Mubashir V is a Dubai-based digital marketer. The site focuses on technical SEO, Meta and Google ads,
-conversion tracking, lead generation, WordPress systems, and campaign operations for UAE businesses.
+Muhammed Mubashir V is a Digital Marketing Manager & AI Expert based in Kerala, India. His work in Dubai includes creative direction and AI automation for Al Ameen Group, web and growth operations for 180 Degree and Raslan, and lead generation for bluemark.
 
 ## Query Fit
 

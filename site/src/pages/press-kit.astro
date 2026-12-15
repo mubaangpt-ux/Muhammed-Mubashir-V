@@ -4,13 +4,13 @@ import { profile } from "../data/profile";
 import { breadcrumbJsonLd, personJsonLd, profilePageJsonLd, buildPageTitle } from "../lib/seo";
 
 const shortBio =
-  "Muhammed Mubashir V is a Dubai-based digital marketer, web developer, SEO/GEO specialist, and AI systems operator focused on lead generation, search visibility, conversion tracking, and web systems for UAE businesses.";
+  `${profile.name} is a ${profile.roleTitle} based in ${profile.location}. His work spans growth marketing, AI automation, web apps, and creative production.`;
 
 const mediumBio =
-  "Muhammed Mubashir V works across digital marketing, technical SEO, GEO, web development, web-app systems, and AI-assisted operations. Based in Dubai, he builds service architecture, campaign systems, landing flows, content structures, and operational web systems designed for qualified enquiries and measurable commercial outcomes.";
+  `${shortBio} He has led multi-brand campaigns and AI initiatives across transport, automotive, real estate, and food businesses in the UAE.`;
 
 const longBio =
-  "Muhammed Mubashir V is a Dubai-based digital marketer, web developer, SEO/GEO specialist, and AI systems operator. His work connects technical SEO, paid acquisition, lead-generation funnels, WordPress and web-app systems, conversion tracking, and answer-ready content architecture so businesses can rank more clearly, convert more efficiently, and operate with stronger signal. The portfolio at mubaan.online documents the official profile, service pages, proof pages, and supporting resources used to explain that work across Dubai and the UAE.";
+  `${mediumBio} At Al Ameen Group in Dubai, he developed a centralized content studio and AI workflows for six brands. His work also includes the 180 Degree meal planner, bluemark’s real estate lead-generation campaigns, and MubaaX, an independent software engineering project.`;
 
 const officialLinks = [
   { label: "Website", href: profile.siteUrl },
@@ -29,7 +29,7 @@ const mentionGuidelines = [
   "Use the full name: Muhammed Mubashir V",
   "Use the primary website: https://mubaan.online",
   "Use the official Instagram handle: @mubaa.n",
-  "Use Dubai, UAE as the location reference",
+  `Use ${profile.location} as the location reference`,
   "If availability matters, use the freelance availability page as the reference URL",
   "Describe the work truthfully: digital marketing, web development, SEO/GEO, AI systems, and lead-generation web systems",
   "Avoid unsupported ranking language such as number 1 or top 10 unless an independent source actually published it",
@@ -37,7 +37,7 @@ const mentionGuidelines = [
 
 const assetLinks = [
   { label: "Profile image", href: "/profile.png" },
-  { label: "Resume PDF", href: "/resume.pdf" },
+  { label: "Resume PDF", href: profile.resumePath },
   { label: "Contact page", href: "/contact/" },
 ];
 
@@ -53,7 +53,7 @@ const pageJsonLd = [
 
 <BaseLayout
   title={buildPageTitle("Press Kit & Official Brand Profile")}
-  description={`Official press kit, biography, links, and contact details for ${profile.name}, a Dubai-based digital marketer, web developer, SEO/GEO specialist, and AI systems operator.`}
+  description={`Official press kit, biography, links, and contact details for ${profile.name}, ${profile.roleTitle}, based in ${profile.location}.`}
   path="/press-kit"
   jsonLd={pageJsonLd}
 >
@@ -106,6 +106,10 @@ const pageJsonLd = [
           <div>
             <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">Email</p>
             <a href={profile.links.email} class="text-sm text-white hover:text-accent-soft transition-colors">{profile.email}</a>
+          </div>
+          <div>
+            <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">Phone</p>
+            <a href={`tel:${profile.phone}`} class="text-sm text-white hover:text-accent-soft transition-colors">{profile.phoneDisplay}</a>
           </div>
           <div>
             <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">WhatsApp</p>

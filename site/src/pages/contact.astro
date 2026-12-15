@@ -121,6 +121,10 @@ const contactJsonLd = [
               </a>
             </div>
             <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">Phone</p>
+              <a href={`tel:${profile.phone}`} class="text-sm text-slate-300 hover:text-accent-soft transition-colors">{profile.phoneDisplay}</a>
+            </div>
+            <div>
               <p class="text-xs font-mono uppercase tracking-widest text-slate-600 mb-1">Email</p>
               <a href={profile.links.email} class="text-sm text-slate-300 hover:text-accent-soft transition-colors">
                 {profile.email}

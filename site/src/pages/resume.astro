@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { profile } from "../data/profile";
 import { experience } from "../data/experience";
-import { skillGroups } from "../data/skills";
+import { professionalSkills, skillGroups } from "../data/skills";
 import { education } from "../data/education";
 import { breadcrumbJsonLd, personJsonLd, profilePageJsonLd, buildPageTitle } from "../lib/seo";
 
@@ -18,7 +18,7 @@ const resumeJsonLd = [
 
 <BaseLayout
   title={buildPageTitle("Resume & Experience")}
-  description={`${profile.name} resume, experience, skills, and education in digital marketing, web development, technical SEO, GEO, AI systems, and web-app operations.`}
+  description={`${profile.name} · ${profile.roleTitle}. Career history, projects, tools, skills, education, and CV download.`}
   path="/resume"
   jsonLd={resumeJsonLd}
 >
@@ -37,12 +37,16 @@ const resumeJsonLd = [
       <p class="text-base text-accent-soft">{profile.roleTitle}</p>
     </div>
     <div class="reveal mb-8" data-delay="0.17">
-      <p class="text-sm font-mono text-slate-500">{profile.location} · {profile.email} · {profile.whatsappDisplay}</p>
+      <p class="flex flex-wrap gap-x-3 gap-y-2 text-sm font-mono text-slate-400">
+        <span>{profile.location}</span>
+        <a href={profile.links.email}>{profile.email}</a>
+        <a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a>
+      </p>
     </div>
     <div class="reveal flex flex-wrap gap-3" data-delay="0.22">
       <a
-        href="/resume.pdf"
-        download="Muhammed_Mubashir_V_CV.pdf"
+        href={profile.resumePath}
+        download={profile.resumeDownloadName}
         target="_blank"
         rel="noreferrer"
         class="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"
@@ -84,7 +88,9 @@ const resumeJsonLd = [
           <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
             <div>
               <h3 class="font-display font-semibold text-white">{item.role}</h3>
-              <p class="text-sm text-accent-soft mt-1">{item.company} · {item.location}</p>
+              <p class="text-sm text-accent-soft mt-1">
+                {item.website ? <a class="underline" href={item.website}>{item.company}</a> : item.company} · {item.location}
+              </p>
             </div>
             <span
               class="text-xs font-mono px-3 py-1 rounded-full shrink-0"
@@ -102,6 +108,29 @@ const resumeJsonLd = [
           </ul>
         </div>
       ))}
+    </div>
+  </div>
+</section>
+
+<section class="py-16 px-4 section-border" aria-labelledby="resume-projects">
+  <div class="mx-auto max-w-6xl">
+    <h2 id="resume-projects" class="mb-6 font-display text-xl font-semibold text-white">Latest Projects</h2>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <article class="glass-panel rounded-2xl p-7">
+        <h3 class="font-semibold text-white">AI-Powered Content Studio &amp; Business Automation</h3>
+        <p class="mt-2 text-sm text-accent-soft">Al Ameen Group of Companies · Dubai, UAE</p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">Built a centralized multi-brand content studio, AI video tools, and AI agents for content production, scheduling, and publishing.</p>
+        <a class="mt-4 inline-block text-sm text-accent-soft underline" href="/work/al-ameen-content-studio/">Read the case study</a>
+      </article>
+      <article class="glass-panel rounded-2xl p-7">
+        <h3 class="font-semibold text-white">MubaaX</h3>
+        <p class="mt-2 text-sm text-accent-soft">Founder &amp; Developer · 2026 – Present</p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">Independent software engineering project in confidential development. The work explores local-first processing, modular architecture, AI automation, and cross-platform engineering.</p>
+        <div class="mt-4 flex flex-wrap gap-4 text-sm text-accent-soft">
+          <a class="underline" href="/work/mubaax/">Read about the project</a>
+          <a class="underline" href="https://mubaax.com/">MubaaX website</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -135,6 +164,12 @@ const resumeJsonLd = [
           </div>
         </div>
       ))}
+    </div>
+    <div class="mt-5 glass-panel rounded-2xl p-8">
+      <h3 class="mb-4 text-xs font-mono uppercase tracking-[0.2em] text-white/90">Professional Skills</h3>
+      <ul class="flex flex-wrap gap-2">
+        {professionalSkills.map((skill) => <li class="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-300">{skill}</li>)}
+      </ul>
     </div>
   </div>
 </section>
@@ -196,8 +231,8 @@ const resumeJsonLd = [
         Service Pages →
       </a>
       <a
-        href="/resume.pdf"
-        download="Muhammed_Mubashir_V_CV.pdf"
+        href={profile.resumePath}
+        download={profile.resumeDownloadName}
         target="_blank"
         rel="noreferrer"
         class="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white transition-all hover:scale-[1.02] active:scale-[0.98]"

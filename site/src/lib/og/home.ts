@@ -37,7 +37,7 @@ type TextLayerOptions = {
 const STAGE = { width: 1200, height: 630 };
 const SAFE = { left: 70, right: 70, top: 55, bottom: 50 };
 const DOMAIN_LABEL = new URL(profile.siteUrl).host;
-const ROLE_LABEL = "Digital Operations & Growth Manager";
+const ROLE_LABEL = profile.roleTitle;
 const SUPPORT_LABEL = "Helping you build, optimize, and grow your business";
 const STATUS_LABEL = "Open to New Mandates";
 

@@ -1,3 +1,5 @@
+import { alameen } from "./alameen";
+
 export type Tab =
   | "posters"
   | "reels"
@@ -26,6 +28,14 @@ export interface CreativeDocumentItem {
   title: string;
 }
 
+export interface CreativeReel {
+  video: string;
+  cover: string;
+  label: string;
+  captions?: string;
+  description?: string;
+}
+
 export interface Company {
   id: string;
   name: string;
@@ -36,6 +46,7 @@ export interface Company {
   deliverables: Tab[];
   /** Override reel count (default 6) */
   reelCount?: number;
+  reels?: CreativeReel[];
   /** Override poster count (default 9) */
   posterCount?: number;
   /** Optional ordered poster gallery with support for carousel poster sets */
@@ -71,6 +82,7 @@ function createPosterCarousel(companyId: string, folderName: string, slideCount:
 }
 
 export const companies: Company[] = [
+  alameen,
   {
     id: "digibug",
     name: "DigiBug",
@@ -173,7 +185,7 @@ export const companies: Company[] = [
     description: "Corporate consulting identity designed for clarity, authority, and seamless business setup experiences in Dubai.",
     tags: ["Company Profile", "Posters", "Website"],
     color: "#1e3a5f",
-    deliverables: ["posters", "website", "profile"],
+    deliverables: ["posters", "reels", "website", "profile"],
     posterGallery: [
       createPosterCarousel("raslanbc", "carousel-01", 5, "RaslanBC poster carousel 01"),
       createPosterCarousel("raslanbc", "carousel-02", 2, "RaslanBC poster carousel 02"),
@@ -284,19 +296,13 @@ export const companies: Company[] = [
     description: "Deep Cleaning Service in Kerala, India. Digital presence built around trust, spotless results, and service accessibility.",
     tags: ["Brand Identity", "Posters", "Service Brand"],
     color: "#059669",
-    deliverables: ["posters", "brandidentity"],
+    deliverables: ["posters", "reels", "website"],
     posterGallery: [
       createPosterCarousel("greenway", "carousel-01", 6, "GreenWay poster carousel 01"),
       createPosterCarousel("greenway", "carousel-02", 4, "GreenWay poster carousel 02"),
       createPosterCarousel("greenway", "carousel-03", 3, "GreenWay poster carousel 03"),
       createPosterCarousel("greenway", "carousel-04", 4, "GreenWay poster carousel 04"),
       ...createPosterSingles("greenway", 3, "GreenWay"),
-    ],
-    brandIdentityDocs: [
-      {
-        src: "/creative-works/greenway/brandidentity/BrandIdentity-GreenWay.pdf",
-        title: "GreenWay Brand Identity",
-      },
     ],
   },
   {

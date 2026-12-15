@@ -35,12 +35,12 @@ const personEntity = () => ({
   "@type": "Person",
   name: profile.name,
   alternateName: profile.links.instagramHandle,
-  jobTitle: "Independent Digital Marketer, Web Developer, SEO/GEO and AI Systems Specialist",
+  jobTitle: profile.roleTitle,
   description: profile.summary,
   url: SITE_URL,
   image: absoluteUrl("/profile.png"),
   email: profile.email,
-  telephone: profile.whatsappDisplay,
+  telephone: profile.phone,
   knowsLanguage: ["en", "ar", "hi", "ml"],
   knowsAbout: [
     "Digital Marketing",
@@ -69,10 +69,10 @@ const personEntity = () => ({
   ],
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Dubai",
-    addressCountry: "AE",
+    addressRegion: "Kerala",
+    addressCountry: "IN",
   },
-  sameAs: profile.instagram.map((item) => item.href),
+  sameAs: profile.socialProfiles.map((item) => item.href),
 });
 
 export const websiteJsonLd = () => ({
@@ -112,8 +112,8 @@ export const organizationJsonLd = () => ({
   image: absoluteUrl("/icon-512.png"),
   description: profile.summary,
   email: profile.email,
-  telephone: profile.whatsappDisplay.replace(/\s+/g, ""),
-  sameAs: profile.instagram.map((item) => item.href),
+  telephone: profile.phone,
+  sameAs: profile.socialProfiles.map((item) => item.href),
   founder: {
     "@type": "Person",
     name: profile.name,
@@ -148,7 +148,7 @@ export const organizationJsonLd = () => ({
     {
       "@type": "ContactPoint",
       contactType: "sales",
-      telephone: profile.whatsappDisplay.replace(/\s+/g, ""),
+      telephone: profile.phone,
       email: profile.email,
       availableLanguage: ["en", "ar", "hi", "ml"],
       url: profile.links.whatsapp,

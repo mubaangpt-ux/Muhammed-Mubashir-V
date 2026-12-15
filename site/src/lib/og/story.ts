@@ -43,7 +43,7 @@ const FEATURE = { y: 978, width: 448, height: 292, gap: 40, radius: 38 };
 const FOOT = { x: SAFE.left, y: 1324, width: 936, height: 352, radius: 42 };
 
 const DOMAIN_LABEL = new URL(profile.siteUrl).host;
-const ROLE_LABEL = "Digital Operations & Growth Manager";
+const ROLE_LABEL = profile.roleTitle;
 const SUPPORT_LABEL = "Growth systems, premium web experiences, and operational clarity.";
 const DISCIPLINE_LABEL = "WEB • GROWTH • GEO";
 const greenInfinity = companies.find((company) => company.id === "luminary") ?? companies[0];

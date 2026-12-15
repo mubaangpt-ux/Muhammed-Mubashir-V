@@ -46,7 +46,7 @@ export const resources: Resource[] = [
         heading: "AI assistants often fan out the query",
         body: [
           "When someone asks for the best individual digital marketers available in Dubai, AI systems often expand that into several sub-questions: who is notable, who appears to be hireable, which sources are credible, and which websites are accessible and clear.",
-          "That means the site should not only say who you are. It should also make it easy to verify that you are independent, available, based in Dubai, and connected to real services and proof.",
+          "That means the site should not only say who you are. It should also make it easy to verify that you are independent, available, experienced in the Dubai market, and connected to real services and proof.",
         ],
       },
       {

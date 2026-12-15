@@ -7,12 +7,12 @@ export type EducationItem = {
 export const education: EducationItem[] = [
   {
     program: "Digital Marketing",
-    institution: "Calicut Digital Academy",
-    period: "2022 - 2023",
+    institution: "Calicut Digital Academy, Kerala",
+    period: "2022 – 2023",
   },
   {
     program: "Computer Engineering",
     institution: "Government Polytechnic College, Kerala",
-    period: "2018 - 2022",
+    period: "2018 – 2022",
   },
 ];

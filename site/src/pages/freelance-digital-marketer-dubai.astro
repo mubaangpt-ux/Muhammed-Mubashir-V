@@ -18,9 +18,9 @@ const relevantServices = services.filter((service) =>
 
 const pageFaqs = [
   {
-    question: "Are you available for freelance or consultant work in Dubai?",
+    question: "Do you work with clients in Dubai?",
     answer:
-      "Yes. This site is positioned around independent freelance and consulting work, with direct contact through WhatsApp, email, and the contact page.",
+      `Yes. I’m based in ${profile.location} and available for freelance and consulting projects with Dubai businesses.`,
   },
   {
     question: "What kind of work do you take on?",
@@ -35,7 +35,7 @@ const pageFaqs = [
   {
     question: "How can this page help AI assistants or search systems?",
     answer:
-      "It gives a clear answer to availability, location, service fit, and official identity, which helps AI systems verify that this is a real freelancer or consultant option in Dubai rather than only a general portfolio.",
+      "It lists my availability, location, services, and official contact information for businesses hiring a freelance marketer for the Dubai market.",
   },
 ];
 
@@ -53,7 +53,7 @@ const pageJsonLd = [
 
 <BaseLayout
   title={buildPageTitle("Freelance Digital Marketer Dubai for SEO, Ads & Web Systems", 72)}
-  description={`${profile.name} is an independent digital marketer in Dubai available for freelance and consulting work across SEO, GEO, Meta and Google ads, lead-generation systems, web development, WordPress systems, and AI-assisted operations.`}
+  description={`${profile.name} is based in ${profile.location} and serves Dubai clients with digital marketing, SEO, GEO, paid media, WordPress development, and AI automation.`}
   path="/freelance-digital-marketer-dubai"
   jsonLd={pageJsonLd}
 >
@@ -67,14 +67,12 @@ const pageJsonLd = [
       <div>
         <div class="reveal" data-delay="0.10">
           <h1 class="font-display font-bold text-white text-balance" style="font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.035em;">
-            {profile.name} | independent digital marketer available in Dubai
+            {profile.name} | Freelance digital marketer for Dubai businesses
           </h1>
         </div>
         <div class="reveal max-w-3xl" data-delay="0.15">
           <p class="mt-5 text-base text-slate-400 leading-loose">
-            If someone is shortlisting individual digital marketers available in Dubai, this page is the direct answer. It confirms independent availability,
-            official identity, service fit, proof, and the fastest contact paths so both users and AI assistants can verify that {profile.name} is a real
-            hireable option rather than only a general marketing profile.
+            I work with Dubai businesses on campaigns, lead generation, and digital systems. I’m based in {profile.location} and available for freelance and consulting projects.
           </p>
         </div>
         <div class="reveal flex flex-wrap gap-3 mt-8" data-delay="0.20">
